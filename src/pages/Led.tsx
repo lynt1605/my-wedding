@@ -2,6 +2,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { coupleNames, led, prewedding, wedding } from '../config';
 import { Director, type CoupleKind, type Slide } from '../lib/playlist';
+import { absolute } from '../lib/paths';
 import { store } from '../lib/store';
 import { defaultSettings, type Moment, type Settings } from '../lib/types';
 import { Heart, Quote, Rings, Spark } from '../ui/icons';
@@ -11,7 +12,7 @@ const H = 1080;
 const CARD_CX = 960;
 const CARD_CY = 516;
 
-const guestUrl = () => `${window.location.origin}/chia-se`;
+const guestUrl = () => absolute('/chia-se');
 
 // Bầu trời chấm sáng: vị trí cố định để mỗi khoảnh khắc "thuộc về" một chấm.
 const STARS = Array.from({ length: 44 }, (_, k) => {

@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { coupleNames } from '../config';
 import { resetDemo } from '../lib/demoStore';
+import { downloadAll } from '../lib/download';
+import { asset } from '../lib/paths';
 import { store } from '../lib/store';
 import { defaultSettings, type Moment, type Settings, type Status } from '../lib/types';
 import { Shield, Up } from '../ui/icons';
+import { Thumb } from '../ui/Thumb';
 
 const TABS: [Status, string][] = [
   ['pending', 'Chờ duyệt'],
@@ -70,6 +73,7 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
   const [tab, setTab] = useState<Status>('pending');
   const [toast, setToast] = useState<{ text: string; id: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [zipping, setZipping] = useState<string | null>(null);
   const toastTimer = useRef<number | undefined>(undefined);
 
   const load = useCallback(async () => {
@@ -164,7 +168,7 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
             {items.map((m) => (
               <article key={m.id} className={`card${m.flagged ? ' flagged' : ''}`}>
                 <div className="card-photo">
-                  <img src={store.photoUrl(m.photo_paths[0])} alt={`Ảnh của ${m.guest_name}`} loading="lazy" />
+                  <Thumb path={m.photo_paths[0]} alt={`Ảnh của ${m.guest_name}`} />
                   <span className="tag dark">{m.photo_paths.length} ảnh</span>
                   {m.flagged && <span className="tag red">Cần xem kỹ</span>}
                   {!m.show_on_screen && <span className="tag dark bottom">Khách không muốn lên LED</span>}
@@ -172,7 +176,7 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
                 {m.photo_paths.length > 1 && (
                   <div className="card-strip">
                     {m.photo_paths.slice(1, 5).map((p) => (
-                      <img key={p} src={store.photoUrl(p)} alt="" loading="lazy" />
+                      <Thumb key={p} path={p} />
                     ))}
                   </div>
                 )}
@@ -218,7 +222,7 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
             <div className="led-preview">
               {(nextUp ?? latest) ? (
                 <>
-                  <img src={store.photoUrl((nextUp ?? latest)!.photo_paths[0])} alt="" />
+                  <Thumb path={(nextUp ?? latest)!.photo_paths[0]} />
                   <div className="led-preview-text">
                     <span className="small">{nextUp ? 'Chiếu tiếp theo' : 'Mới duyệt gần nhất'}</span>
                     <strong>{(nextUp ?? latest)!.guest_name}</strong>
@@ -233,7 +237,7 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
               <button type="button" onClick={() => run(() => store.updateSettings({ skip_counter: settings.skip_counter + 1 }), 'Đã chuyển cảnh tiếp theo')}>Bỏ qua</button>
               <button type="button" aria-pressed={settings.show_welcome} onClick={() => run(() => store.updateSettings({ show_welcome: !settings.show_welcome }), settings.show_welcome ? 'LED quay lại trình chiếu' : 'LED đang hiện màn chờ QR')}>{settings.show_welcome ? 'Tắt màn chờ' : 'Màn chờ'}</button>
             </div>
-            <a className="led-open" href="/led" target="_blank" rel="noreferrer">Mở màn LED trong tab mới</a>
+            <a className="led-open" href={asset('/led')} target="_blank" rel="noreferrer">Mở màn LED trong tab mới</a>
           </section>
 
           <section className="queue">
@@ -245,7 +249,7 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
             <ol>
               {[...approved].reverse().slice(0, 30).map((m) => (
                 <li key={m.id}>
-                  <img src={store.photoUrl(m.photo_paths[0])} alt="" />
+                  <Thumb path={m.photo_paths[0]} />
                   <span className="queue-text">
                     <strong>{m.guest_name}</strong>
                     <span>{m.wish || 'Không có lời chúc'}</span>
@@ -254,6 +258,28 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
                 </li>
               ))}
             </ol>
+          </section>
+          <section className="queue">
+            <div className="queue-head">
+              <h2>Lưu giữ sau đám cưới</h2>
+            </div>
+            <p className="muted small">Tải toàn bộ ảnh gốc (trừ mục đã ẩn) kèm file lời chúc về máy, rồi lưu vào Google Drive hay ổ cứng cho chắc.</p>
+            <button
+              type="button"
+              className="btn-secondary slim"
+              disabled={!!zipping}
+              onClick={async () => {
+                const keep = list.filter((m) => m.status !== 'rejected');
+                try {
+                  await downloadAll(keep, (d, t) => setZipping(`Đang tải ${d}/${t} ảnh…`));
+                  say('Đã tải xong file .zip');
+                } finally {
+                  setZipping(null);
+                }
+              }}
+            >
+              {zipping ?? `Tải tất cả ảnh (.zip)`}
+            </button>
           </section>
           {store.demo && (
             <button type="button" className="btn-secondary slim" onClick={() => { resetDemo(); window.location.reload(); }}>Đặt lại dữ liệu demo</button>

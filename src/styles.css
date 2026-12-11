@@ -247,3 +247,31 @@ img { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .card, .thanks-badge, .toast { animation: none; }
 }
+
+/* ---------- Trang kiểm tra cài đặt ---------- */
+.check-list { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.check-row { display: flex; gap: 14px; padding: 14px 16px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line-soft); }
+.check-row p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.check-mark { width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #fff; }
+.check-row.ok .check-mark { background: var(--green); }
+.check-row.bad .check-mark { background: #B5452F; }
+
+/* ---------- Thẻ QR in ---------- */
+.print-page { min-height: 100vh; background: #E8E1D6; padding: 24px; }
+.print-bar { max-width: 210mm; margin: 0 auto 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.print-bar h1 { margin: 0; font-size: 20px; }
+.print-bar p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.sheet { width: 210mm; height: 297mm; margin: 0 auto; background: #FFFDF9; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; box-shadow: 0 10px 40px rgba(0,0,0,.12); }
+.qr-card { border: 0.3mm dashed #D9C9B4; background: #F6EEE3; color: #4A3A2E; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3mm; padding: 8mm; text-align: center; }
+.qr-card-eyebrow { font-size: 9pt; letter-spacing: .2em; text-transform: uppercase; color: #7A6553; }
+.qr-card h2 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 24pt; line-height: 1.05; color: #9C6B47; }
+.qr-card-code { padding: 3mm; background: #FFFDF9; border-radius: 3mm; line-height: 0; }
+.qr-card-lead { margin: 0; font-size: 11pt; line-height: 1.4; }
+.qr-card-link { font-size: 9pt; color: #7A6553; overflow-wrap: anywhere; }
+@media print {
+  @page { size: A4; margin: 0; }
+  .print-page { padding: 0; background: none; }
+  .print-bar { display: none; }
+  .sheet { box-shadow: none; }
+  .qr-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

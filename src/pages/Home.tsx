@@ -17,6 +17,8 @@ export default function Home() {
         <Link className="btn-secondary" to="/led">Màn hình LED</Link>
         <Link className="btn-secondary" to="/led/cho">Màn chờ quét QR</Link>
         <Link className="btn-secondary" to="/duyet">Trang duyệt</Link>
+        <Link className="btn-secondary" to="/qr">In thẻ QR đặt bàn</Link>
+        <Link className="btn-secondary" to="/kiem-tra">Kiểm tra cài đặt</Link>
         {store.demo && <p className="hint">Đang chạy chế độ demo với dữ liệu mẫu. Mở các trang trên ở nhiều tab để xem chúng cập nhật cùng nhau.</p>}
       </main>
     </div>

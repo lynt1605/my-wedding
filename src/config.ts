@@ -1,3 +1,5 @@
+import { asset } from './lib/paths';
+
 // Thông tin đám cưới và cấu hình màn LED. Sửa trực tiếp ở đây.
 export const wedding = {
   groom: '[Chú rể]',
@@ -14,12 +16,12 @@ export const coupleNames = `${wedding.groom} & ${wedding.bride}`;
 export const prewedding = {
   /** Ảnh ngang, chiếu toàn màn hình, kèm chú thích. */
   singles: [
-    { src: '/prewedding/1.jpg', caption: '[Lần đầu gặp nhau]' },
-    { src: '/prewedding/2.jpg', caption: '[Chuyến đi đầu tiên cùng nhau]' },
-    { src: '/prewedding/3.jpg', caption: '[Ngày cầu hôn]' },
+    { src: asset('/prewedding/1.jpg'), caption: '[Lần đầu gặp nhau]' },
+    { src: asset('/prewedding/2.jpg'), caption: '[Chuyến đi đầu tiên cùng nhau]' },
+    { src: asset('/prewedding/3.jpg'), caption: '[Ngày cầu hôn]' },
   ],
   /** Ba ảnh cho cảnh collage polaroid: ảnh dọc, rồi hai ảnh ngang. */
-  collage: ['/prewedding/4.jpg', '/prewedding/5.jpg', '/prewedding/6.jpg'],
+  collage: [asset('/prewedding/4.jpg'), asset('/prewedding/5.jpg'), asset('/prewedding/6.jpg')],
   collageMessage: 'Cảm ơn mọi người đã đến chung vui cùng chúng mình',
 };
 

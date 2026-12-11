@@ -94,6 +94,9 @@ export function createDemoStore(): Store {
       }
       return load().photos[path] ?? '';
     },
+    thumbUrl(path) {
+      return this.photoUrl(path);
+    },
     async submit(m: NewMoment, onProgress) {
       const d = load();
       const id = `demo-${Date.now()}`;

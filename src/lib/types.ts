@@ -29,11 +29,15 @@ export interface NewMoment {
   wish: string;
   show_on_screen: boolean;
   files: Blob[];
+  /** Ảnh thu nhỏ cùng thứ tự với files, dùng ở trang duyệt để đỡ tốn băng thông. */
+  thumbs?: Blob[];
 }
 
 export interface Store {
   readonly demo: boolean;
   photoUrl(path: string): string;
+  /** Ảnh thu nhỏ (khoảng 480px). */
+  thumbUrl(path: string): string;
   submit(m: NewMoment, onProgress?: (done: number, total: number) => void): Promise<void>;
   /** Khoảnh khắc đã duyệt, cũ trước mới sau. */
   listApproved(): Promise<Moment[]>;

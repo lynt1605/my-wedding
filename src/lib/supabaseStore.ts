@@ -3,6 +3,9 @@ import { defaultSettings, type Moment, type NewMoment, type Settings, type Statu
 
 const BUCKET = 'moments';
 
+/** "abc/1.jpg" -> "abc/t1.jpg" */
+export const thumbPath = (path: string) => path.replace(/\/(\d+)\.\w+$/, '/t$1.jpg');
+
 export function createSupabaseStore(url: string, key: string): Store {
   const sb: SupabaseClient = createClient(url, key);
 
@@ -13,6 +16,9 @@ export function createSupabaseStore(url: string, key: string): Store {
     photoUrl(path) {
       return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
     },
+    thumbUrl(path) {
+      return sb.storage.from(BUCKET).getPublicUrl(thumbPath(path)).data.publicUrl;
+    },
     async submit(m: NewMoment, onProgress) {
       const folder = crypto.randomUUID();
       const paths: string[] = [];
@@ -21,6 +27,8 @@ export function createSupabaseStore(url: string, key: string): Store {
         const path = `${folder}/${i + 1}.${ext(f)}`;
         const { error } = await sb.storage.from(BUCKET).upload(path, f, { contentType: f.type || 'image/jpeg', upsert: false });
         if (error) throw error;
+        const t = m.thumbs?.[i];
+        if (t) await sb.storage.from(BUCKET).upload(thumbPath(path), t, { contentType: 'image/jpeg', upsert: false });
         paths.push(path);
         onProgress?.(i + 1, m.files.length);
       }

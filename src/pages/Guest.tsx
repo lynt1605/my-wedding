@@ -1,15 +1,21 @@
 import imageCompression from 'browser-image-compression';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { coupleNames, limits, relations, wedding } from '../config';
 import { store } from '../lib/store';
 import type { Moment } from '../lib/types';
+import { Thumb } from '../ui/Thumb';
 import { Camera, Check, Close, Plus, Rings, Send } from '../ui/icons';
 
 const NAME_KEY = 'wedding-guest-name';
 
-async function compress(file: File): Promise<Blob> {
-  if (!file.type.startsWith('image/')) throw new Error(`"${file.name}" không phải là ảnh.`);
-  return imageCompression(file, { maxSizeMB: 1.2, maxWidthOrHeight: 2048, useWebWorker: false, fileType: 'image/jpeg', initialQuality: 0.85 });
+// Nén trên điện thoại để tiết kiệm 4G của khách và dung lượng gói Supabase miễn phí:
+// ảnh chiếu LED khoảng 1600px (~500 KB) và ảnh thu nhỏ 480px (~40 KB) cho trang duyệt.
+async function compress(file: File): Promise<{ full: Blob; thumb: Blob }> {
+  const base = { useWebWorker: false, fileType: 'image/jpeg' } as const;
+  const full = await imageCompression(file, { ...base, maxSizeMB: 0.6, maxWidthOrHeight: 1600, initialQuality: 0.82 });
+  const thumb = await imageCompression(full as File, { ...base, maxSizeMB: 0.06, maxWidthOrHeight: 480, initialQuality: 0.75 });
+  return { full, thumb };
 }
 
 export default function Guest() {
@@ -40,10 +46,16 @@ export default function Guest() {
     try {
       setBusy('Đang chuẩn bị ảnh…');
       const blobs: Blob[] = [];
-      for (const f of files) blobs.push(await compress(f));
+      const thumbs: Blob[] = [];
+      for (let i = 0; i < files.length; i++) {
+        setBusy(`Đang chuẩn bị ảnh ${i + 1}/${files.length}…`);
+        const c = await compress(files[i]);
+        blobs.push(c.full);
+        thumbs.push(c.thumb);
+      }
       localStorage.setItem(NAME_KEY, name.trim());
       await store.submit(
-        { guest_name: name.trim(), relation, wish: wish.trim(), show_on_screen: show, files: blobs },
+        { guest_name: name.trim(), relation, wish: wish.trim(), show_on_screen: show, files: blobs, thumbs },
         (d, t) => setBusy(`Đang gửi ảnh ${d}/${t}…`),
       );
       setDone(true);
@@ -150,7 +162,7 @@ function Thanks({ onAgain }: { onAgain: () => void }) {
       </section>
       <div className="thanks-actions">
         <button type="button" className="btn-primary" onClick={onAgain}><Plus color="#FBF8F2" size={20} /> Gửi thêm khoảnh khắc</button>
-        <a className="btn-secondary" href="/">Xem lại thiệp cưới</a>
+        <Link className="btn-secondary" to="/">Xem lại thiệp cưới</Link>
       </div>
       {latest.length > 0 && (
         <section className="latest">
@@ -161,7 +173,7 @@ function Thanks({ onAgain }: { onAgain: () => void }) {
           <div className="latest-grid">
             {latest.map((m) => (
               <figure key={m.id}>
-                <img src={store.photoUrl(m.photo_paths[0])} alt={`Ảnh của ${m.guest_name}`} loading="lazy" />
+                <Thumb path={m.photo_paths[0]} alt={`Ảnh của ${m.guest_name}`} />
                 <figcaption>{m.guest_name}</figcaption>
               </figure>
             ))}
