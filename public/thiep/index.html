@@ -37,6 +37,7 @@ window.WEDDING = {
   ],
   photos: {
     hero: 'anh-mau/hero.jpg',
+    heroText: 'bottom',   /* 'top' nếu ảnh bìa có khoảng trời trống ở trên */
     groom: 'anh-mau/2.jpg',
     bride: 'anh-mau/6.jpg',
     album: ['anh-mau/1.jpg', 'anh-mau/2.jpg', 'anh-mau/3.jpg', 'anh-mau/4.jpg', 'anh-mau/5.jpg', 'anh-mau/6.jpg'],
@@ -121,6 +122,8 @@ h2.title { margin: 10px 0 0; font-family: var(--script); font-weight: 400; font-
 .hero-names { margin: 14px 0 8px; font-family: var(--script); font-size: 64px; line-height: 1; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
 .hero-names .amp { display: block; font-size: 38px; color: var(--champagne); margin: 4px 0; }
 .hero-date { margin: 0; font-family: var(--serif); font-size: 22px; letter-spacing: .24em; }
+.hero.top .hero-text { top: 64px; bottom: auto; }
+.hero.top::after { background: linear-gradient(to top, rgba(31,42,36,.1) 0%, rgba(31,42,36,0) 45%, rgba(31,42,36,.35) 100%); }
 .scroll-cue { position: absolute; left: 50%; bottom: 16px; z-index: 1; width: 1px; height: 28px; background: color-mix(in srgb, var(--on-dark) 70%, transparent); animation: cue 2s ease-in-out infinite; }
 @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
@@ -415,6 +418,9 @@ textarea { resize: none; }
 
   document.querySelectorAll('[data-f]').forEach(function (el) { el.textContent = get(el.dataset.f) || ''; });
   document.querySelectorAll('[data-src]').forEach(function (el) { el.src = W.photos[el.dataset.src]; });
+  if (W.photos.heroText === 'top') document.getElementById('hero').classList.add('top');
+  if (W.photos.groomPos) document.querySelector('[data-src=groom]').style.objectPosition = W.photos.groomPos;
+  if (W.photos.bridePos) document.querySelector('[data-src=bride]').style.objectPosition = W.photos.bridePos;
   document.title = 'Thiệp cưới ' + W.groom + ' & ' + W.bride;
 
   // Tên khách từ link: ?khach=Anh%20Minh
