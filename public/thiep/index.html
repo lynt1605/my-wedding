@@ -66,6 +66,11 @@ window.WEDDING = {
     { who: 'Chú rể', bank: '[Ngân hàng]', number: '[Số tài khoản]', owner: '[Chủ tài khoản]', qr: '' },
     { who: 'Cô dâu', bank: '[Ngân hàng]', number: '[Số tài khoản]', owner: '[Chủ tài khoản]', qr: '' },
   ],
+  /* Màn mở thiệp: để trống thì dùng phong bì vẽ sẵn. Đặt file PNG (nền trong suốt) vào thư mục anh-mau/ rồi ghi tên ở đây. */
+  cover: {
+    envelope: '',   // ảnh phong bì đóng, ví dụ 'anh-mau/phong-bi.png'
+    seal: '',       // ảnh con dấu sáp, ví dụ 'anh-mau/dau-sap.png'
+  },
   /* Trang gửi khoảnh khắc trong cùng hệ thống. */
   momentsLink: '../chia-se',
   /* Bảng màu: 1 đến 6, xem bang-mau.js hoặc trang so-sanh-mau.html */
@@ -122,10 +127,10 @@ section { position: relative; padding: 96px 32px; text-align: center; }
 
 /* ---------- Phong bì ---------- */
 .cover { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding: 24px;
-  background: radial-gradient(90% 70% at 50% 40%, var(--forest-3), var(--forest) 55%, var(--forest-2)); color: var(--on-dark); transition: opacity 1.2s ease 1.6s, visibility 0s linear 2.8s; }
+  background: radial-gradient(90% 70% at 50% 40%, var(--forest-3), var(--forest) 55%, var(--forest-2)); color: var(--on-dark); transition: opacity .55s ease .85s, visibility 0s linear 1.4s; }
 .cover::before { content: ''; position: absolute; inset: 0; background: var(--grain); opacity: .9; pointer-events: none; }
 .cover.open { opacity: 0; visibility: hidden; }
-.cover-head { position: relative; text-align: center; transition: opacity .6s ease, transform .8s var(--ease); }
+.cover-head { position: relative; text-align: center; transition: opacity .3s ease, transform .4s var(--ease); }
 .cover-head .kicker { color: var(--champagne); }
 .cover-guest { margin: 12px 0 0; font: italic 300 30px/1.2 var(--serif); color: var(--on-dark); }
 .cover.open .cover-head, .cover.open .cover-foot { opacity: 0; transform: translateY(-10px); }
@@ -133,7 +138,7 @@ section { position: relative; padding: 96px 32px; text-align: center; }
 .env-back { position: absolute; inset: 0; border-radius: 3px; background: color-mix(in srgb, var(--champagne) 55%, var(--ivory)) var(--grain); }
 .letter { position: absolute; left: 6%; right: 6%; top: 6%; height: 88%; border-radius: 2px; background: var(--paper) var(--grain); box-shadow: 0 2px 8px rgba(0,0,0,.12);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; color: var(--forest);
-  transition: transform 1.3s var(--ease) .55s; z-index: 1; }
+  transition: transform .6s var(--ease) .28s; z-index: 1; }
 .letter::before { content: ''; position: absolute; inset: 7px; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
 .letter .kicker { font-size: 8.5px; }
 .letter .nm { font: 400 32px/1.15 var(--script); }
@@ -143,12 +148,12 @@ section { position: relative; padding: 96px 32px; text-align: center; }
               linear-gradient(to top left, transparent 49.6%, color-mix(in srgb, var(--gold) 18%, transparent) 50%, transparent 50.4%) right / 50% 100% no-repeat,
               var(--ivory) var(--grain);
   clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); }
-.flap { position: absolute; left: 0; right: 0; top: 0; height: 62%; z-index: 3; transform-origin: top; transform-style: preserve-3d; transition: transform 1s var(--ease), z-index 0s linear .5s; }
+.flap { position: absolute; left: 0; right: 0; top: 0; height: 62%; z-index: 3; transform-origin: top; transform-style: preserve-3d; transition: transform .45s var(--ease), z-index 0s linear .22s; }
 .flap::before, .flap::after { content: ''; position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); backface-visibility: hidden; }
 .flap::before { background: linear-gradient(to bottom, var(--paper), color-mix(in srgb, var(--champagne) 30%, var(--ivory))); }
 .flap::after { transform: rotateX(180deg); background: radial-gradient(circle at 50% 0, var(--gold), color-mix(in srgb, var(--gold) 70%, black)); opacity: .95; }
 .seal { position: absolute; left: 50%; top: 62%; z-index: 4; width: 96px; height: 96px; margin: -48px 0 0 -48px; padding: 0; border: 0; background: none; border-radius: 50%;
-  transition: transform .6s var(--ease), opacity .5s ease; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+  transition: transform .3s var(--ease), opacity .25s ease; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
 .seal svg { width: 100%; height: 100%; display: block; }
 .seal:hover { transform: scale(1.05) rotate(-4deg); }
 .seal:focus-visible { outline: 2px solid var(--champagne); outline-offset: 4px; }
@@ -157,7 +162,11 @@ section { position: relative; padding: 96px 32px; text-align: center; }
 .cover.open .seal { transform: scale(.6); opacity: 0; }
 .cover.open .flap { transform: rotateX(180deg); z-index: 0; }
 .cover.open .letter { transform: translateY(-52%); z-index: 2; }
-.cover-foot { position: relative; margin: 0; font: italic 400 15px/1.4 var(--serif); letter-spacing: .04em; color: color-mix(in srgb, var(--on-dark) 80%, transparent); transition: opacity .6s ease; }
+.env.png { aspect-ratio: auto; filter: drop-shadow(0 20px 26px rgba(0,0,0,.35)); transition: transform .6s var(--ease), opacity .5s ease; }
+.env.png > img.envimg { display: block; width: 100%; height: auto; }
+.cover.open .env.png { transform: scale(1.15); opacity: 0; }
+.seal img { width: 100%; height: 100%; object-fit: contain; }
+.cover-foot { position: relative; margin: 0; font: italic 400 15px/1.4 var(--serif); letter-spacing: .04em; color: color-mix(in srgb, var(--on-dark) 80%, transparent); transition: opacity .3s ease; }
 
 /* ---------- Ảnh bìa ---------- */
 .hero { height: 100svh; min-height: 640px; max-height: 940px; padding: 0; color: var(--on-dark); overflow: hidden; }
@@ -586,6 +595,17 @@ textarea { resize: none; }
       '<tspan font-family="Cormorant Garamond, serif" font-style="italic" font-size="13" dx="1" dy="-4">&amp;</tspan><tspan dx="1" dy="4">' + esc(b) + '</tspan></text>';
   })();
 
+  // Ảnh PNG cho phong bì và con dấu, nếu có
+  var C = W.cover || {};
+  if (C.seal) $('#open').innerHTML = '<img src="' + esc(C.seal) + '" alt="">';
+  if (C.envelope) {
+    var env = document.querySelector('.env');
+    env.classList.add('png');
+    env.querySelectorAll('.env-back, .letter, .env-front, .flap').forEach(function (el) { el.remove(); });
+    env.insertAdjacentHTML('afterbegin', '<img class="envimg" src="' + esc(C.envelope) + '" alt="">');
+    $('#open').style.top = (C.sealTop || 55) + '%';
+  }
+
   // Đếm ngược
   var target = new Date(W.date).getTime();
   function tick() {
@@ -690,7 +710,7 @@ textarea { resize: none; }
   // Mở phong bì
   function openCard() {
     $('#cover').classList.add('open');
-    setTimeout(function () { document.body.classList.remove('locked'); $('#hero').classList.add('in'); }, reduce ? 0 : 1900);
+    setTimeout(function () { document.body.classList.remove('locked'); $('#hero').classList.add('in'); }, reduce ? 0 : 900);
   }
   $('#open').addEventListener('click', openCard);
   if (new URLSearchParams(location.search).has('mo') || /-mo\b/.test(location.hash)) {
