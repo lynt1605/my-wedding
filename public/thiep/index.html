@@ -68,6 +68,10 @@ window.WEDDING = {
   ],
   /* Nhạc nền: phát khi khách bấm "Mở thiệp". Thay bằng file bài hát của hai bạn (mp3). Để trống nếu không dùng. */
   music: 'nhac/nhac-nen.mp3',
+  /* Nhạc nhúng từ trang nghe nhạc (ví dụ nhaccuatui: bấm Chia sẻ > Nhúng, lấy địa chỉ trong src="..." của mã iframe).
+     Khi có giá trị này, thiệp phát nhạc nhúng thay cho file mp3 ở trên. Chỉ chạy khi thiệp đã đưa lên web thật.
+     Bài đang đặt: Mối Duyên Vàng, Tuấn Cry và Võ Thu Hà. */
+  musicEmbed: 'https://www.nhaccuatui.com/mh/auto/zywuorFSXbOQ',
   /* Trang gửi khoảnh khắc trong cùng hệ thống. */
   momentsLink: '../chia-se',
   /* Bảng màu: 1 đến 6, xem bang-mau.js hoặc trang so-sanh-mau.html */
@@ -662,7 +666,19 @@ textarea { resize: none; }
   // Mở phong bì
   var bgm = $('#bgm'), mbtn = $('#music');
   function setPlaying(on) { mbtn.setAttribute('aria-pressed', String(on)); }
+  var ifr = null;
+  function embedOn(on) {
+    if (on && !ifr) {
+      ifr = document.createElement('iframe');
+      ifr.src = W.musicEmbed; ifr.allow = 'autoplay; encrypted-media'; ifr.title = 'Nhạc nền';
+      ifr.setAttribute('aria-hidden', 'true'); ifr.tabIndex = -1;
+      ifr.style.cssText = 'position:fixed;left:0;bottom:0;width:320px;height:120px;border:0;opacity:0;pointer-events:none;z-index:-1';
+      document.body.appendChild(ifr);
+    } else if (!on && ifr) { ifr.remove(); ifr = null; }
+    setPlaying(on);
+  }
   function playMusic() {
+    if (W.musicEmbed) { mbtn.classList.add('show'); embedOn(true); return; }
     if (!W.music) return;
     if (!bgm.src) bgm.src = W.music;
     bgm.volume = 0; mbtn.classList.add('show');
@@ -673,6 +689,7 @@ textarea { resize: none; }
     }, function () { setPlaying(false); });
   }
   mbtn.addEventListener('click', function () {
+    if (W.musicEmbed) { embedOn(!ifr); return; }
     if (bgm.paused) { if (!bgm.src) bgm.src = W.music; bgm.volume = .7; bgm.play().then(function () { setPlaying(true); }, function () {}); }
     else { bgm.pause(); setPlaying(false); }
   });
@@ -684,7 +701,7 @@ textarea { resize: none; }
   $('#open').addEventListener('click', openCard);
   if (new URLSearchParams(location.search).has('mo') || /-mo\b/.test(location.hash)) {
     $('#cover').style.display = 'none'; document.body.classList.remove('locked'); $('#hero').classList.add('in');
-    if (W.music) mbtn.classList.add('show');
+    if (W.music || W.musicEmbed) mbtn.classList.add('show');
   }
 
   // Hiện dần khi cuộn
