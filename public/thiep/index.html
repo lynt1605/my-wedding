@@ -40,9 +40,33 @@ window.WEDDING = {
     heroText: 'bottom',   /* 'top' nếu ảnh bìa có khoảng trời trống ở trên */
     groom: 'anh-mau/2.jpg',
     bride: 'anh-mau/6.jpg',
-    album: ['anh-mau/1.jpg', 'anh-mau/2.jpg', 'anh-mau/3.jpg', 'anh-mau/4.jpg', 'anh-mau/5.jpg', 'anh-mau/6.jpg'],
+    /* Ảnh cho 4 chương chuyện tình, theo thứ tự */
+    story: ['anh-mau/1.jpg', 'anh-mau/3.jpg', 'anh-mau/5.jpg', 'anh-mau/6.jpg'],
+    vow: 'anh-mau/4.jpg',
+    /* Album: big = ảnh lớn cả hàng, còn lại xếp hai ảnh một hàng */
+    album: [
+      { src: 'anh-mau/2.jpg', big: true },
+      { src: 'anh-mau/3.jpg' }, { src: 'anh-mau/4.jpg' },
+      { src: 'anh-mau/1.jpg', big: true },
+    ],
     footer: 'anh-mau/wide.jpg',
   },
+  /* Lời giới thiệu ngắn dưới ảnh cô dâu, chú rể (nội dung mẫu) */
+  groomIntro: 'Hiền, ít nói, cười rất tươi khi nhìn thấy cô ấy.',
+  brideIntro: 'Hay cười, thích mưa, thích những điều nhỏ bé.',
+  /* Chuyện tình: nội dung mẫu, hai bạn sửa theo câu chuyện của mình */
+  story: [
+    { when: '[Năm ...]', title: 'Lần đầu gặp', text: 'Chúng mình gặp nhau vào một ngày rất bình thường. Không ai nghĩ một câu chào hôm ấy lại mở ra cả một hành trình dài đến thế.' },
+    { when: '[Năm ...]', title: 'Những ngày mưa', text: 'Có những buổi hẹn trời đổ mưa, chỉ cần một chiếc ô nhỏ và một người bên cạnh là đủ. Chúng mình học cách cùng nhau đi qua cả nắng lẫn mưa.' },
+    { when: '[Năm ...]', title: 'Lời cầu hôn', text: 'Anh hỏi, em gật đầu. Một câu trả lời thật ngắn, nhưng là lời hứa cho cả quãng đời phía trước.' },
+    { when: '[Năm ...]', title: 'Về chung một nhà', text: 'Và giờ đây, chúng mình muốn mời bạn, người đã ở bên chúng mình trên chặng đường ấy, đến chứng kiến ngày vui nhất.' },
+  ],
+  /* Lời hứa (vow): nội dung mẫu */
+  vows: {
+    groom: 'Anh hứa sẽ là bờ vai cho em mỗi khi mệt mỏi, là người cầm ô cho em trong những ngày mưa, và là người nắm tay em đi hết những năm tháng còn lại.',
+    bride: 'Em hứa sẽ luôn lắng nghe, luôn tin anh, cùng anh vun đắp một mái nhà ấm áp, nơi ngày nào cũng có tiếng cười.',
+  },
+  albumNote: 'Yêu là cùng nhìn về một hướng, dù trời nắng hay mưa.',
   gifts: [
     { who: 'Chú rể', bank: '[Ngân hàng]', number: '[Số tài khoản]', owner: '[Chủ tài khoản]', qr: '' },
     { who: 'Cô dâu', bank: '[Ngân hàng]', number: '[Số tài khoản]', owner: '[Chủ tài khoản]', qr: '' },
@@ -50,7 +74,7 @@ window.WEDDING = {
   /* Trang gửi khoảnh khắc trong cùng hệ thống. */
   momentsLink: '../chia-se',
   /* Bảng màu: 1 đến 6, xem bang-mau.js hoặc trang so-sanh-mau.html */
-  theme: 1,
+  theme: 4,
 };
 </script>
 <script src="bang-mau.js"></script>
@@ -176,11 +200,45 @@ h2.title { margin: 10px 0 0; font-family: var(--script); font-weight: 400; font-
 .pill { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--forest); background: transparent; color: var(--forest); font-size: 12px; font-weight: 500; text-decoration: none; }
 .pill.solid { background: var(--forest); color: var(--ivory); }
 
+/* ---------- Chuyện tình ---------- */
+.story { background: var(--paper); }
+.chapters { position: relative; margin-top: 34px; display: flex; flex-direction: column; gap: 46px; }
+.chapters::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.chapter { position: relative; }
+.chapter figure { position: relative; margin: 0; width: 78%; }
+.chapter figure::after { content: ''; position: absolute; inset: 12px -12px -12px 12px; border: 1px solid var(--champagne); z-index: 0; }
+.chapter img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+.chapter .txt { position: relative; z-index: 2; width: 82%; margin-top: -48px; padding: 20px 20px 22px; background: var(--ivory); box-shadow: 0 10px 30px color-mix(in srgb, var(--forest) 10%, transparent); text-align: left; }
+.chapter.r figure { margin-left: auto; }
+.chapter.r figure::after { inset: 12px 12px -12px -12px; }
+.chapter.l .txt { margin-left: auto; }
+.chapter .when { margin: 0; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+.chapter h3 { margin: 4px 0 0; font-family: var(--script); font-weight: 400; font-size: 36px; line-height: 1.1; color: var(--forest); }
+.chapter p.t { margin: 8px 0 0; font-family: var(--serif); font-size: 18px; line-height: 1.55; color: var(--ink-2); }
+
+/* ---------- Lời hứa ---------- */
+.vows { background: var(--forest); color: var(--on-dark); padding-top: 0; padding-left: 0; padding-right: 0; }
+.vows .photo { position: relative; height: 440px; }
+.vows .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.vows .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 55%, var(--forest)); }
+.vows .inner { padding: 0 28px; margin-top: -40px; position: relative; }
+.vows .eyebrow { color: var(--champagne); }
+.vows h2.title { color: var(--on-dark); }
+.vow { margin-top: 26px; padding: 26px 22px; border: 1px solid color-mix(in srgb, var(--champagne) 45%, transparent); border-radius: 4px; }
+.vow .who { margin: 0; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--champagne); }
+.vow blockquote { margin: 12px 0 0; font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.55; color: color-mix(in srgb, var(--on-dark) 92%, transparent); }
+.vow .sign { margin: 12px 0 0; font-family: var(--script); font-size: 32px; color: var(--champagne); }
+
 /* ---------- Album ---------- */
-.album { background: var(--paper); }
-.gallery { margin-top: 30px; columns: 2; column-gap: 10px; }
-.gallery button { display: block; width: 100%; margin: 0 0 10px; padding: 0; border: 0; background: none; break-inside: avoid; border-radius: 4px; overflow: hidden; }
-.gallery img { width: 100%; transition: transform .6s ease; }
+.album { background: var(--ivory); }
+.gallery { margin-top: 30px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.gallery button { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 3px; overflow: hidden; aspect-ratio: 3 / 4; }
+.gallery button.big { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.gallery .note { grid-column: 1 / -1; padding: 26px 18px; font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.45; color: var(--forest); }
+.gallery .note::before, .gallery .note::after { content: ''; display: block; width: 40px; height: 1px; margin: 0 auto 14px; background: var(--gold); }
+.gallery .note::after { margin: 14px auto 0; }
+.person .intro { margin: 8px 0 0; font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
 .gallery button:hover img { transform: scale(1.04); }
 .lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(20,30,24,.94); display: none; align-items: center; justify-content: center; padding: 20px; }
 .lightbox.open { display: flex; }
@@ -289,14 +347,34 @@ textarea { resize: none; }
         <div class="arch"><img data-src="groom" alt="Chú rể" /></div>
         <p class="role" style="margin-top:16px">Chú rể</p>
         <h3 data-f="groom"></h3>
+        <p class="intro" data-f="groomIntro"></p>
         <p class="parents">Con ông <span data-f="groomParents.father"></span><br>và bà <span data-f="groomParents.mother"></span></p>
       </div>
       <div class="person">
         <div class="arch"><img data-src="bride" alt="Cô dâu" /></div>
         <p class="role" style="margin-top:16px">Cô dâu</p>
         <h3 data-f="bride"></h3>
+        <p class="intro" data-f="brideIntro"></p>
         <p class="parents">Con ông <span data-f="brideParents.father"></span><br>và bà <span data-f="brideParents.mother"></span></p>
       </div>
+    </div>
+  </section>
+
+  <!-- Chuyện tình -->
+  <section class="story">
+    <p class="eyebrow">Chuyện tình</p>
+    <h2 class="title">Hành trình của chúng mình</h2>
+    <div class="chapters" id="chapters"></div>
+  </section>
+
+  <!-- Lời hứa -->
+  <section class="vows">
+    <div class="photo"><img data-src="vow" alt="" /></div>
+    <div class="inner">
+      <p class="eyebrow">Lời hứa</p>
+      <h2 class="title">Trọn đời bên nhau</h2>
+      <div class="vow reveal"><p class="who">Chú rể</p><blockquote data-f="vows.groom"></blockquote><p class="sign" data-f="groom"></p></div>
+      <div class="vow reveal"><p class="who">Cô dâu</p><blockquote data-f="vows.bride"></blockquote><p class="sign" data-f="bride"></p></div>
     </div>
   </section>
 
@@ -461,8 +539,17 @@ textarea { resize: none; }
   }).join('');
 
   // Album + xem ảnh lớn
-  var album = W.photos.album, idx = 0;
-  $('#gallery').innerHTML = album.map(function (src, i) { return '<button class="reveal" data-i="' + i + '" aria-label="Xem ảnh ' + (i + 1) + '"><img loading="lazy" src="' + esc(src) + '" alt=""></button>'; }).join('');
+  $('#chapters').innerHTML = W.story.map(function (c, i) {
+    return '<article class="chapter reveal ' + (i % 2 ? 'r' : 'l') + '"><figure><img loading="lazy" src="' + esc(W.photos.story[i] || '') + '" alt=""></figure>' +
+      '<div class="txt"><p class="when">' + esc(c.when) + '</p><h3>' + esc(c.title) + '</h3><p class="t">' + esc(c.text) + '</p></div></article>';
+  }).join('');
+  var items = W.photos.album.map(function (a) { return typeof a === 'string' ? { src: a } : a; });
+  var album = items.map(function (a) { return a.src; }), idx = 0;
+  var noteAt = Math.min(3, items.length);
+  $('#gallery').innerHTML = items.map(function (a, i) {
+    return (i === noteAt && W.albumNote ? '<p class="note reveal">' + esc(W.albumNote) + '</p>' : '') +
+      '<button class="reveal' + (a.big ? ' big' : '') + '" data-i="' + i + '" aria-label="Xem ảnh ' + (i + 1) + '"><img loading="lazy" src="' + esc(a.src) + '" alt=""></button>';
+  }).join('');
   function show(i) { idx = (i + album.length) % album.length; $('#lbImg').src = album[idx]; }
   $('#gallery').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; show(+b.dataset.i); $('#lb').classList.add('open'); $('#lbClose').focus(); });
   $('#lbClose').onclick = function () { $('#lb').classList.remove('open'); };
