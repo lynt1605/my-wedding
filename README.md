@@ -78,3 +78,11 @@ Theo gói Free của Supabase tại thời điểm viết: 1 GB lưu file, 5 GB 
 - Màn LED nhận cập nhật tức thì qua Supabase Realtime.
 - Thứ tự chiếu: ảnh được bấm "Chiếu tiếp", rồi ảnh mới duyệt chưa chiếu, sau đó xoay vòng ảnh ít được chiếu nhất. Cứ 2 khoảnh khắc lại chen 1 cảnh ảnh cưới. Khoảnh khắc nhiều ảnh được chiếu tối đa 3 ảnh mỗi lượt.
 - CI (`.github/workflows/ci.yml`) chạy test và build cho mọi pull request.
+
+## Thiệp cưới
+
+- `public/thiep/index.html`: thiệp online, mở tại `/thiep/`. Sửa thông tin trong khối `window.WEDDING` ở đầu file. Thay ảnh trong `public/thiep/anh-mau/` bằng ảnh pre-wedding thật (giữ tên file). Gửi link cá nhân hoá cho từng khách: `/thiep/?khach=Anh%20Minh`.
+- `public/thiep-in/index.html`: thiệp in khổ 127 x 178 mm, tràn lề 3 mm, 3 trang (mặt trước, mặt sau báo hỷ, thiệp mời dự tiệc). Sửa khối `window.CARD`, mở `/thiep-in/` rồi bấm "In / Lưu PDF".
+- Bảng màu đang dùng: số 4 (Cỏ non & Hồng đất). 6 bảng trong `public/thiep/bang-mau.js`, so sánh tại `/thiep/so-sanh-mau.html`. Chọn bằng `theme` trong cấu hình mỗi thiệp, hoặc thêm `?mau=2` vào link để xem thử.
+- Phần chuyện tình (`story`), lời hứa (`vows`) và lời giới thiệu cô dâu chú rể là nội dung mẫu, sửa trong `window.WEDDING`.
+- Mục xác nhận tham dự trên thiệp online hiện chỉ lưu trên máy khách (bản thiết kế), chưa gửi về cơ sở dữ liệu.
