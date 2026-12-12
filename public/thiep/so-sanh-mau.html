@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chọn bảng màu thiệp cưới</title>
+<meta name="claude:search" content="Trang so sánh sáu bảng màu cho thiệp cưới hợp ảnh pre-wedding trên đồng cỏ xanh. Bấm từng bảng để xem thiệp online trong khung điện thoại và ba mặt thiệp in đổi màu theo. Mỗi bảng có dải màu, mã màu và mô tả cảm giác." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="bang-mau.js"></script>
+<script>if (!window.THEMES) document.write('<script src="thiep/bang-mau.js"><\/script>');</script>
+<style>
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; font: 16px/1.55 'Be Vietnam Pro', system-ui, sans-serif; color: #1F2A24; background: #F3F1EA; overflow-x: clip; }
+header { padding: 28px 24px 8px; max-width: 1400px; margin: 0 auto; }
+h1 { margin: 0; font: 600 38px/1.05 'Cormorant Garamond', Georgia, serif; color: #2F4A3D; }
+header p { margin: 8px 0 0; color: #5E6B60; max-width: 720px; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 20px 24px 48px; display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.list { display: flex; flex-direction: column; gap: 12px; }
+.opt { display: block; width: 100%; text-align: left; padding: 14px; border: 2px solid transparent; border-radius: 14px; background: #fff; font: inherit; color: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.opt:focus-visible { outline: 3px solid #6F9A55; outline-offset: 2px; }
+.opt[aria-pressed=true] { border-color: #2F4A3D; box-shadow: 0 6px 20px rgba(47,74,61,.15); }
+.sw { display: flex; height: 44px; border-radius: 8px; overflow: hidden; }
+.sw span { flex: 1; }
+.sw span:first-child { flex: 2.2; }
+.top { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; }
+.num { font: 600 13px/1 'Be Vietnam Pro'; color: #fff; padding: 5px 8px; border-radius: 6px; }
+.opt h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.opt p { margin: 4px 0 0; font-size: 14px; color: #5E6B60; }
+.hex { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.hex code { font: 12px/1 ui-monospace, monospace; padding: 4px 6px; border-radius: 4px; background: #F3F1EA; color: #3D4A41; }
+.stage { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 18px; }
+.now { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.now b { font: 600 28px/1.1 'Cormorant Garamond', serif; color: #2F4A3D; }
+.now span { color: #5E6B60; font-size: 14px; }
+.views { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
+.phone { flex: none; width: 330px; height: 640px; padding: 10px; border-radius: 40px; background: #1F2A24; box-shadow: 0 20px 40px rgba(0,0,0,.2); }
+.phone div { width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: #fff; }
+.phone iframe { width: 390px; height: 786px; border: 0; transform: scale(.79); transform-origin: 0 0; }
+.cap { margin: 8px 0 0; text-align: center; font-size: 13px; color: #5E6B60; }
+.print { flex: none; }
+.print .box { width: 550px; height: 740px; border-radius: 16px; overflow: hidden; background: #E3E6DC; position: relative; }
+.print iframe { position: absolute; left: 0; top: 0; width: 1100px; height: 1480px; border: 0; transform: scale(.5); transform-origin: 0 0; }
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+  .list { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  .opt { flex: 0 0 260px; scroll-snap-align: start; }
+  .stage { position: static; }
+  .phone { margin: 0 auto; }
+  .print { margin: 0 auto; }
+  .print .box { width: 330px; height: 444px; }
+  .print iframe { transform: scale(.3); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Chọn bảng màu cho thiệp</h1>
+  <p>Sáu bảng màu hợp với ảnh pre-wedding tông xanh cỏ. Bấm vào từng bảng để xem thiệp online và thiệp in đổi màu theo. Ưng bảng nào, chỉ cần báo số của bảng đó.</p>
+</header>
+<div class="wrap">
+  <div class="list" id="list"></div>
+  <div class="stage">
+    <div class="now"><b id="nowName"></b><span id="nowNote"></span></div>
+    <div class="views">
+      <div>
+        <div class="phone"><div><iframe id="online" title="Thiệp online"></iframe></div></div>
+        <p class="cap">Thiệp online: chạm dấu sáp để mở, rồi cuộn xem</p>
+      </div>
+      <div class="print">
+        <div class="box"><iframe id="printed" title="Thiệp in" scrolling="no"></iframe></div>
+        <p class="cap">Thiệp in: mặt trước, mặt sau, thiệp mời dự tiệc</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+{
+  const inRepo = /so-sanh-mau/.test(location.pathname);
+  const ONLINE = inRepo ? 'index.html' : 'thiep/index.html';
+  const PRINT = inRepo ? '../thiep-in/index.html' : 'thiep-in/index.html';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const list = document.getElementById('list');
+  list.innerHTML = THEMES.map((t, i) => {
+    const c = t.c, sw = [c.forest, c.leaf, c.gold, c.champagne, c.ivory === '#FFFFFF' ? c.mist : c.ivory];
+    return `<button class="opt" data-i="${i + 1}" aria-pressed="false">
+      <div class="sw">${sw.map(x => `<span style="background:${esc(x)}"></span>`).join('')}</div>
+      <div class="top"><span class="num" style="background:${esc(c.forest)}">Số ${i + 1}</span><h2>${esc(t.name)}</h2></div>
+      <p>${esc(t.note)}</p>
+      <div class="hex"><code>${esc(c.forest)}</code><code>${esc(c.leaf)}</code><code>${esc(c.gold)}</code><code>${esc(c.champagne)}</code><code>${esc(c.ivory)}</code></div>
+    </button>`;
+  }).join('');
+  const online = document.getElementById('online'), printed = document.getElementById('printed');
+  let loaded = false;
+  function pick(n) {
+    const t = THEMES[n - 1];
+    list.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === n)));
+    document.getElementById('nowName').textContent = 'Số ' + n + ': ' + t.name;
+    document.getElementById('nowNote').textContent = t.note;
+    if (!loaded) { online.src = ONLINE + '#mau-' + n; printed.src = PRINT + '#mau-' + n; loaded = true; }
+    else {
+      try { online.contentWindow.location.hash = 'mau-' + n; printed.contentWindow.location.hash = 'mau-' + n; }
+      catch (e) { online.src = ONLINE + '#mau-' + n; printed.src = PRINT + '#mau-' + n; }
+    }
+  }
+  list.addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) pick(+b.dataset.i); });
+  list.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const bs = [...list.querySelectorAll('.opt')], i = bs.indexOf(document.activeElement);
+    if (i < 0) return; e.preventDefault();
+    const j = (i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length;
+    bs[j].focus(); pick(j + 1);
+  });
+  pick(1);
+}
+</script>
+</body>
+</html>
