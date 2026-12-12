@@ -1,0 +1,25 @@
+name: Giữ Supabase hoạt động
+
+# Gói Supabase miễn phí tự tạm ngưng sau 7 ngày không có truy cập.
+# Workflow này gọi nhẹ vào cơ sở dữ liệu 2 lần mỗi tuần để project luôn sẵn sàng.
+on:
+  schedule:
+    - cron: '0 1 * * 1,4'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        env:
+          URL: ${{ secrets.VITE_SUPABASE_URL }}
+          KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "Chưa có secret VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY, bỏ qua."
+            exit 0
+          fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/rest/v1/settings?select=id" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+          echo "Supabase trả về HTTP $code"
+          test "$code" = "200"
