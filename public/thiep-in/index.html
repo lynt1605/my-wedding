@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Thiệp cưới bản in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet" />
+<script>
+/* ============================================================
+   THIỆP IN: sửa thông tin ở đây rồi bấm Ctrl+P (Lưu PDF).
+   Khổ thành phẩm 127 x 178 mm (5 x 7 inch), mỗi cạnh chừa 3 mm tràn lề để xén.
+   Trang 1: mặt trước. Trang 2: mặt sau (báo hỷ). Trang 3: thiệp mời dự tiệc (ghi tên khách).
+   ============================================================ */
+window.CARD = {
+  groom: 'Chú Rể',
+  bride: 'Cô Dâu',
+  groomFull: '[Họ tên chú rể]',
+  brideFull: '[Họ tên cô dâu]',
+  groomParents: { father: '[Ông ...]', mother: '[Bà ...]', address: '[Địa chỉ nhà trai]' },
+  brideParents: { father: '[Ông ...]', mother: '[Bà ...]', address: '[Địa chỉ nhà gái]' },
+  date: '2027-01-16',                 // ngày mẫu
+  lunar: '[Tức ngày ... tháng ... năm ... âm lịch]',
+  ceremony: { time: '9 giờ 30', place: 'tại tư gia nhà trai' },
+  party: { time: '11 giờ 00', place: '[Tên nhà hàng / sảnh tiệc]', address: '[Địa chỉ nhà hàng]' },
+  photo: '../thiep/anh-mau/hero.jpg',
+  qr: '',                             // ảnh mã QR dẫn tới thiệp online, ví dụ 'qr.png'
+};
+</script>
+<style>
+:root {
+  --ivory: #FBF8F2; --cream: #F4EFE3; --forest: #2F4A3D; --leaf: #6F9A55; --sage: #A9BC9A;
+  --gold: #A8823F; --champagne: #CDB27A; --ink: #1F2A24; --ink-2: #3D4A41; --muted: #5E6B60;
+  --script: 'Great Vibes', cursive; --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --bleed: 3mm;
+}
+@page { size: 133mm 184mm; margin: 0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; }
+body { background: #DDE3D5; font-family: var(--sans); color: var(--ink); }
+.toolbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; align-items: center; justify-content: center; padding: 12px; background: var(--forest); color: var(--ivory); font-size: 14px; }
+.toolbar button { height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--champagne); color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; }
+.sheets { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; padding: 32px 16px 60px; }
+.sheet { position: relative; width: 133mm; height: 184mm; overflow: hidden; background: var(--ivory); box-shadow: 0 10px 30px rgba(31,42,36,.18); }
+/* Vùng an toàn: cách mép xén 6 mm (tức 9 mm từ mép tràn lề). */
+.trim { position: absolute; inset: var(--bleed); }
+.frame { position: absolute; inset: 6mm; border: .35mm solid var(--champagne); }
+.frame::after { content: ''; position: absolute; inset: 1.4mm; border: .15mm solid var(--champagne); }
+.center { text-align: center; }
+.script { font-family: var(--script); font-weight: 400; }
+.eyebrow { margin: 0; font-size: 6.6pt; letter-spacing: .34em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+.show-guides .trim { outline: .2mm dashed rgba(181,69,47,.6); }
+
+/* ---------- Mặt trước ---------- */
+.front { background: var(--ivory); }
+.front .content { position: absolute; inset: 12mm 10mm 12mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.arch { margin-top: 7mm; width: 70mm; height: 84mm; border-radius: 35mm 35mm 2mm 2mm; padding: 1.4mm; border: .25mm solid var(--champagne); }
+.arch img { width: 100%; height: 100%; object-fit: cover; border-radius: 34mm 34mm 1.2mm 1.2mm; }
+.front .names { margin: 6mm 0 0; font-family: var(--script); font-size: 30pt; line-height: 1; color: var(--forest); white-space: nowrap; }
+.front .names .amp { font-size: 20pt; color: var(--gold); padding: 0 1.5mm; }
+.front .date { margin: 4mm 0 0; font-family: var(--serif); font-size: 12pt; font-weight: 600; letter-spacing: .3em; color: var(--ink-2); }
+.front .date span { color: var(--gold); padding: 0 1.5mm; }
+.branch { position: absolute; color: var(--leaf); }
+
+/* ---------- Mặt sau (báo hỷ) ---------- */
+.back .content { position: absolute; inset: 15mm 12mm; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.monogram { width: 16mm; height: 16mm; border-radius: 50%; border: .3mm solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--script); font-size: 16pt; color: var(--forest); }
+.families { margin-top: 6mm; width: 100%; display: grid; grid-template-columns: 1fr .2mm 1fr; gap: 4mm; }
+.families .rule { background: var(--champagne); }
+.fam h3 { margin: 0 0 1.6mm; font-family: var(--serif); font-weight: 700; font-size: 10pt; letter-spacing: .24em; color: var(--forest); }
+.fam p { margin: 0; font-size: 7.6pt; line-height: 1.65; color: var(--ink-2); }
+.fam .addr { margin-top: 1mm; font-size: 7pt; color: var(--muted); font-style: italic; }
+.announce { margin: 7mm 0 0; font-family: var(--serif); font-style: italic; font-size: 11.5pt; color: var(--ink-2); }
+.pair { margin-top: 3mm; width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.pair .who { font-size: 6.4pt; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.pair .nm { margin-top: 1mm; font-family: var(--serif); font-weight: 600; font-size: 12pt; color: var(--forest); }
+.pair .amp { font-family: var(--script); font-size: 22pt; color: var(--gold); padding: 0 3mm; }
+.when { margin: 6mm 0 0; font-size: 7.8pt; line-height: 1.7; color: var(--ink-2); max-width: 92mm; }
+.bigdate { margin: 3mm 0 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 82mm; }
+.bigdate .side { padding: 1.6mm 0; border-top: .2mm solid var(--champagne); border-bottom: .2mm solid var(--champagne); font-size: 7pt; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-2); }
+.bigdate .d { padding: 0 4mm; font-family: var(--serif); font-weight: 600; font-size: 30pt; line-height: 1; color: var(--forest); }
+.yr { margin: 1.5mm 0 0; font-family: var(--serif); font-weight: 600; font-size: 11pt; letter-spacing: .3em; color: var(--ink-2); }
+.lunar { margin: 1mm 0 0; font-size: 7pt; font-style: italic; color: var(--muted); }
+.qrrow { margin-top: auto; display: flex; align-items: center; gap: 3mm; text-align: left; }
+.qr { width: 15mm; height: 15mm; border: .2mm solid var(--champagne); display: flex; align-items: center; justify-content: center; font-size: 5.5pt; color: var(--muted); text-align: center; background: #fff; }
+.qr img { width: 100%; height: 100%; }
+.qrrow p { margin: 0; font-size: 6.8pt; line-height: 1.5; color: var(--ink-2); max-width: 46mm; }
+
+/* ---------- Thiệp mời dự tiệc ---------- */
+.party { background: var(--forest); color: var(--ivory); }
+.party .frame { border-color: rgba(205,178,122,.8); }
+.party .frame::after { border-color: rgba(205,178,122,.45); }
+.party .content { position: absolute; inset: 17mm 13mm; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.party .eyebrow { color: var(--champagne); }
+.party h2 { margin: 3mm 0 0; font-family: var(--script); font-weight: 400; font-size: 26pt; line-height: 1.1; color: #FFF8EA; }
+.party .lead { margin: 7mm 0 0; font-size: 7pt; letter-spacing: .3em; text-transform: uppercase; color: var(--champagne); }
+.dots { margin-top: 7mm; width: 90mm; border-bottom: .25mm dotted rgba(251,248,242,.7); height: 7mm; }
+.dots.second { margin-top: 3mm; }
+.party .txt { margin: 5mm 0 0; font-family: var(--serif); font-style: italic; font-size: 11pt; line-height: 1.5; color: rgba(251,248,242,.92); max-width: 96mm; text-wrap: balance; }
+.party .nm { margin: 3mm 0 0; font-family: var(--script); font-size: 24pt; color: #FFF8EA; white-space: nowrap; }
+.party .nm .amp { color: var(--champagne); font-size: 18pt; padding: 0 1.5mm; }
+.party .bigdate .side { border-color: rgba(205,178,122,.7); color: rgba(251,248,242,.9); }
+.party .bigdate .d { color: #FFF8EA; }
+.party .yr { color: rgba(251,248,242,.9); }
+.party .lunar { color: rgba(251,248,242,.7); }
+.party .at { margin: 5mm 0 0; font-size: 8pt; line-height: 1.7; color: rgba(251,248,242,.92); }
+.party .at b { display: block; font-family: var(--serif); font-size: 12.5pt; font-weight: 600; color: #FFF8EA; letter-spacing: .04em; }
+.party .foot { margin-top: auto; font-family: var(--serif); font-style: italic; font-size: 9pt; color: var(--champagne); }
+
+@media print {
+  body { background: none; }
+  .toolbar { display: none; }
+  .sheets { display: block; padding: 0; }
+  .sheet { box-shadow: none; break-after: page; }
+  .sheet:last-child { break-after: auto; }
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span>Khổ 127 x 178 mm, tràn lề 3 mm</span>
+  <label><input type="checkbox" id="guides"> Hiện đường xén</label>
+  <button onclick="print()">In / Lưu PDF</button>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="branch"></g></defs></svg>
+
+<div class="sheets">
+  <!-- Trang 1: mặt trước -->
+  <section class="sheet front">
+    <svg class="branch" style="left:-4mm;top:-2mm;width:46mm;height:46mm" viewBox="0 0 100 100"><use href="#branch"/></svg>
+    <svg class="branch" style="right:-4mm;bottom:-2mm;width:46mm;height:46mm;transform:rotate(180deg)" viewBox="0 0 100 100"><use href="#branch"/></svg>
+    <div class="trim"><div class="frame"></div>
+      <div class="content">
+        <p class="eyebrow">Lễ thành hôn</p>
+        <div class="arch"><img data-src="photo" alt=""></div>
+        <p class="names"><span data-f="groom"></span><span class="amp">&amp;</span><span data-f="bride"></span></p>
+        <p class="date" id="fDate"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trang 2: mặt sau, báo hỷ -->
+  <section class="sheet back">
+    <div class="trim"><div class="frame"></div>
+      <div class="content">
+        <div class="monogram" id="mono"></div>
+        <div class="families">
+          <div class="fam"><h3>NHÀ TRAI</h3><p>Ông <span data-f="groomParents.father"></span></p><p>Bà <span data-f="groomParents.mother"></span></p><p class="addr" data-f="groomParents.address"></p></div>
+          <div class="rule"></div>
+          <div class="fam"><h3>NHÀ GÁI</h3><p>Ông <span data-f="brideParents.father"></span></p><p>Bà <span data-f="brideParents.mother"></span></p><p class="addr" data-f="brideParents.address"></p></div>
+        </div>
+        <p class="announce">Trân trọng báo tin lễ thành hôn của con chúng tôi</p>
+        <div class="pair">
+          <div><div class="who">Chú rể</div><div class="nm" data-f="groomFull"></div></div>
+          <div class="amp">&amp;</div>
+          <div><div class="who">Cô dâu</div><div class="nm" data-f="brideFull"></div></div>
+        </div>
+        <p class="when">Hôn lễ được cử hành vào lúc <b data-f="ceremony.time"></b>, <span data-f="ceremony.place"></span></p>
+        <div class="bigdate"><div class="side" id="bWd"></div><div class="d" id="bD"></div><div class="side" id="bM"></div></div>
+        <p class="yr" id="bY"></p>
+        <p class="lunar" data-f="lunar"></p>
+        <div class="qrrow">
+          <div class="qr" id="qr">Mã QR<br>thiệp online</div>
+          <p>Quét mã để xem thiệp online, xác nhận tham dự và gửi ảnh trong ngày cưới.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trang 3: thiệp mời dự tiệc -->
+  <section class="sheet party">
+    <svg class="branch" style="right:-6mm;top:-4mm;width:44mm;height:44mm;transform:scaleX(-1);color:#7FA866;opacity:.55" viewBox="0 0 100 100"><use href="#branch"/></svg>
+    <svg class="branch" style="left:-6mm;bottom:-4mm;width:44mm;height:44mm;transform:scaleY(-1);color:#7FA866;opacity:.55" viewBox="0 0 100 100"><use href="#branch"/></svg>
+    <div class="trim"><div class="frame"></div>
+      <div class="content">
+        <p class="eyebrow">Thiệp mời</p>
+        <h2>Trân trọng kính mời</h2>
+        <div class="dots"></div>
+        <div class="dots second"></div>
+        <p class="txt">cùng gia đình tới dự bữa tiệc chung vui, mừng lễ thành hôn của chúng tôi</p>
+        <p class="nm"><span data-f="groom"></span><span class="amp">&amp;</span><span data-f="bride"></span></p>
+        <p class="at">Tiệc được tổ chức vào lúc <span data-f="party.time"></span><b data-f="party.place"></b><span data-f="party.address"></span></p>
+        <div class="bigdate"><div class="side" id="pWd"></div><div class="d" id="pD"></div><div class="side" id="pM"></div></div>
+        <p class="yr" id="pY"></p>
+        <p class="lunar" data-f="lunar"></p>
+        <p class="foot">Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var C = window.CARD;
+  var get = function (p) { return p.split('.').reduce(function (o, k) { return o && o[k]; }, C); };
+  document.querySelectorAll('[data-f]').forEach(function (el) { el.textContent = get(el.dataset.f) || ''; });
+  document.querySelectorAll('[data-src]').forEach(function (el) { el.src = get(el.dataset.src); });
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  var p = C.date.split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  var WD = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'][d.getUTCDay()];
+  document.getElementById('fDate').innerHTML = pad(p[2]) + '<span>·</span>' + pad(p[1]) + '<span>·</span>' + p[0];
+  ['b', 'p'].forEach(function (k) {
+    document.getElementById(k + 'Wd').textContent = WD;
+    document.getElementById(k + 'D').textContent = pad(p[2]);
+    document.getElementById(k + 'M').textContent = 'Tháng ' + pad(p[1]);
+    document.getElementById(k + 'Y').textContent = p[0];
+  });
+  document.getElementById('mono').textContent = C.groom.trim()[0] + C.bride.trim()[0];
+  if (C.qr) document.getElementById('qr').innerHTML = '<img src="' + C.qr + '" alt="">';
+  document.getElementById('guides').onchange = function (e) { document.body.classList.toggle('show-guides', e.target.checked); };
+
+  // Cành cỏ lá vẽ bằng nét, dùng chung cho các trang.
+  var g = document.getElementById('branch'), NS = 'http://www.w3.org/2000/svg', html = '';
+  var stems = [
+    { x0: 4, y0: 4, x1: 92, y1: 30, cx: 50, cy: 2, n: 9, s: 1 },
+    { x0: 4, y0: 4, x1: 30, y1: 92, cx: 2, cy: 50, n: 9, s: -1 },
+    { x0: 4, y0: 4, x1: 66, y1: 66, cx: 40, cy: 26, n: 7, s: 1 },
+  ];
+  stems.forEach(function (st) {
+    html += '<path d="M' + st.x0 + ' ' + st.y0 + ' Q' + st.cx + ' ' + st.cy + ' ' + st.x1 + ' ' + st.y1 + '" fill="none" stroke="currentColor" stroke-width=".7"/>';
+    for (var i = 1; i <= st.n; i++) {
+      var t = i / (st.n + 1), x = (1 - t) * (1 - t) * st.x0 + 2 * (1 - t) * t * st.cx + t * t * st.x1, y = (1 - t) * (1 - t) * st.y0 + 2 * (1 - t) * t * st.cy + t * t * st.y1;
+      var dx = 2 * (1 - t) * (st.cx - st.x0) + 2 * t * (st.x1 - st.cx), dy = 2 * (1 - t) * (st.cy - st.y0) + 2 * t * (st.y1 - st.cy);
+      var a = Math.atan2(dy, dx) * 180 / Math.PI, len = 11 - t * 5;
+      [1, -1].forEach(function (side) {
+        var rot = a + side * 38;
+        html += '<path transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + rot.toFixed(1) + ')" d="M0 0 C' + (len * .35) + ' ' + (-len * .22) + ' ' + (len * .75) + ' ' + (-len * .18) + ' ' + len + ' 0 C' + (len * .75) + ' ' + (len * .18) + ' ' + (len * .35) + ' ' + (len * .22) + ' 0 0Z" fill="currentColor" opacity="' + (side > 0 ? .9 : .6) + '"/>';
+      });
+    }
+  });
+  g.innerHTML = html;
+})();
+</script>
+</body>
+</html>
