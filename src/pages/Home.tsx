@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { coupleNames, wedding } from '../config';
 import { store } from '../lib/store';
 import { Rings } from '../ui/icons';
+import { asset } from '../lib/paths';
 
 // Trang tạm cho tới khi có thiệp cưới online: dẫn tới các phần của hệ thống.
 export default function Home() {
@@ -13,7 +14,9 @@ export default function Home() {
         <p className="muted">{wedding.date} · {wedding.venue}</p>
       </header>
       <main className="home-links">
-        <Link className="btn-primary" to="/chia-se">Gửi khoảnh khắc</Link>
+        <a className="btn-primary" href={asset('/thiep/')}>Thiệp cưới online</a>
+        <a className="btn-secondary" href={asset('/thiep-in/')}>Thiệp in (xuất PDF)</a>
+        <Link className="btn-secondary" to="/chia-se">Gửi khoảnh khắc</Link>
         <Link className="btn-secondary" to="/led">Màn hình LED</Link>
         <Link className="btn-secondary" to="/led/cho">Màn chờ quét QR</Link>
         <Link className="btn-secondary" to="/duyet">Trang duyệt</Link>
