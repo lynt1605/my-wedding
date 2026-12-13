@@ -20,10 +20,10 @@
    Tên này hiện ở màn mở thiệp, thiệp mời và mọi chỗ thiệp nhắc tới khách. Không có tên thì thiệp dùng "bạn".
    ============================================================ */
 window.WEDDING = {
-  groom: 'Chú Rể',
-  bride: 'Cô Dâu',
-  groomFull: '[Họ tên chú rể]',
-  brideFull: '[Họ tên cô dâu]',
+  groom: 'Nhân',
+  bride: 'Ly',
+  groomFull: 'Phan Nhân',   /* thêm tên đệm nếu có */
+  brideFull: 'Nguyễn Ly',
   groomParents: { father: '[Ông ...]', mother: '[Bà ...]', address: '[Địa chỉ nhà trai]' },
   brideParents: { father: '[Ông ...]', mother: '[Bà ...]', address: '[Địa chỉ nhà gái]' },
   /* Ngày giờ tiệc chính, dùng cho đếm ngược và hiển thị. Đây là ngày mẫu. */
@@ -75,6 +75,8 @@ window.WEDDING = {
      Trình phát nhúng chỉ chạy trên web thật và không chỉnh được âm lượng, nên ưu tiên file mp3. */
   /* Ví dụ: musicEmbed: 'https://www.nhaccuatui.com/mh/auto/zywuorFSXbOQ' (Mối Duyên Vàng). Để trống thì dùng file mp3 ở trên. */
   musicEmbed: '',
+  /* Tên khách mẫu để xem thử khi link không có ?khach=. Để trống khi gửi thiệp thật. */
+  guestSample: '',
   /* Trang gửi khoảnh khắc trong cùng hệ thống. */
   momentsLink: '../chia-se',
   /* Bảng màu: 1 đến 6, xem bang-mau.js hoặc trang so-sanh-mau.html */
@@ -697,7 +699,7 @@ textarea { resize: none; }
   if (W.photos.heroText === 'top') $('#hero').classList.add('top');
   document.title = 'Thiệp cưới ' + W.groom + ' & ' + W.bride;
 
-  var guest = new URLSearchParams(location.search).get('khach');
+  var guest = new URLSearchParams(location.search).get('khach') || W.guestSample || '';
   if (guest) { guest = guest.slice(0, 60); var gc = guest.charAt(0).toUpperCase() + guest.slice(1); $('#guest').textContent = gc; $('#coverGuest').textContent = gc; $('#rsvpName').value = guest; }
   document.querySelectorAll('[data-g]').forEach(function (el) {
     var t = guest || 'bạn';
