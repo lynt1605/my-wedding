@@ -28,7 +28,9 @@ window.WEDDING = {
   /* Ngày giờ tiệc chính, dùng cho đếm ngược và hiển thị. Đây là ngày mẫu. */
   date: '2027-01-16T11:00:00+07:00',
   lunar: '[Tức ngày ... tháng ... năm ... âm lịch]',
-  quote: 'Hai lối đi nhỏ gặp nhau giữa cánh đồng xanh, và từ đó chỉ còn một con đường chung.',
+  /* Châm ngôn mở đầu và câu dưới album: câu nói nổi tiếng, ghi kèm tác giả */
+  quote: 'Yêu nhau không phải là nhìn nhau, mà là cùng nhau nhìn về một hướng.',
+  quoteBy: 'Antoine de Saint-Exupéry',
   events: [
     { name: 'Lễ Vu Quy', time: '2027-01-16T08:00:00+07:00', place: 'Tư gia nhà gái', address: '[Địa chỉ nhà gái]', map: '' },
     { name: 'Lễ Thành Hôn', time: '2027-01-16T09:30:00+07:00', place: 'Tư gia nhà trai', address: '[Địa chỉ nhà trai]', map: '' },
@@ -49,19 +51,20 @@ window.WEDDING = {
   /* Lời giới thiệu ngắn dưới ảnh cô dâu, chú rể (nội dung mẫu) */
   groomIntro: 'Trầm tính, ít nói, nhưng luôn cười thật tươi mỗi khi ở cạnh cô ấy.',
   brideIntro: 'Hay cười, mê những ngày mưa và trân trọng từng điều nhỏ bé.',
-  /* Chuyện tình: nội dung mẫu, hai bạn sửa theo câu chuyện của mình */
+  /* Chuyện tình: mỗi chương kèm một câu nói nổi tiếng (by = tác giả). Hai bạn có thể thay bằng chuyện của mình. */
   story: [
-    { when: '[Năm ...]', title: 'Lần đầu gặp', text: 'Chúng mình gặp nhau vào một ngày bình thường như bao ngày khác. Chẳng ai ngờ một lời chào hôm ấy lại mở ra cả một hành trình dài đến thế.' },
-    { when: '[Năm ...]', title: 'Những ngày mưa', text: 'Có những buổi hẹn trời đổ mưa, chỉ cần chung một chiếc ô là thấy đủ ấm. Từ đó, chúng mình học cách cùng nhau đi qua cả nắng lẫn mưa.' },
-    { when: '[Năm ...]', title: 'Lời cầu hôn', text: 'Anh ngỏ lời, em gật đầu. Một câu trả lời thật ngắn, nhưng là lời hứa cho cả quãng đời phía trước.' },
-    { when: '[Năm ...]', title: 'Về chung một nhà', text: 'Giờ đây, chúng mình muốn mời bạn, người đã đồng hành cùng chúng mình trên chặng đường ấy, đến chung vui trong ngày trọng đại nhất.' },
+    { when: '[Năm ...]', title: 'Lần đầu gặp', text: 'Những người yêu nhau rốt cuộc chẳng gặp nhau ở đâu cả. Họ đã ở trong nhau từ lâu rồi.', by: 'Rumi' },
+    { when: '[Năm ...]', title: 'Những ngày mưa', text: 'Cuộc sống không phải là chờ cho cơn bão đi qua, mà là học cách khiêu vũ dưới mưa.', by: 'Vivian Greene' },
+    { when: '[Năm ...]', title: 'Lời cầu hôn', text: 'Anh yêu em không chỉ vì em là ai, mà còn vì anh là ai khi ở bên em.', by: 'Roy Croft' },
+    { when: '[Năm ...]', title: 'Về chung một nhà', text: 'Thuận vợ thuận chồng, tát biển Đông cũng cạn.', by: 'Tục ngữ Việt Nam' },
   ],
   /* Lời hứa (vow): nội dung mẫu */
   vows: {
     groom: 'Anh hứa sẽ là bờ vai để em tựa mỗi khi mệt mỏi, là người che ô cho em những ngày mưa, và nắm tay em đi hết những năm tháng về sau.',
     bride: 'Em hứa sẽ luôn lắng nghe và tin tưởng anh, cùng anh vun đắp một mái nhà ấm áp, nơi ngày nào cũng rộn tiếng cười.',
   },
-  albumNote: 'Yêu là cùng nhau nhìn về một hướng, dù trời nắng hay mưa.',
+  albumNote: 'Hạnh phúc lớn nhất trên đời là tin chắc rằng mình được yêu.',
+  albumNoteBy: 'Victor Hugo',
   gifts: [
     { who: 'Chú rể', bank: '[Ngân hàng]', number: '[Số tài khoản]', owner: '[Chủ tài khoản]', qr: '' },
     { who: 'Cô dâu', bank: '[Ngân hàng]', number: '[Số tài khoản]', owner: '[Chủ tài khoản]', qr: '' },
@@ -170,6 +173,9 @@ section { position: relative; padding: 96px 32px; text-align: center; }
 @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
 /* ---------- Lời dẫn ---------- */
+.by { margin: 10px auto 0 !important; font: 400 10.5px/1.4 var(--sans) !important; letter-spacing: .3em; text-transform: uppercase; color: var(--gold) !important; }
+.by::before { content: '— '; }
+.ch.full .by, .ch.frame .by { color: var(--champagne) !important; }
 .quote { padding: 80px 36px 90px; }
 .quote p { margin: 28px auto 0; max-width: 380px; font: italic 300 25px/1.5 var(--serif); color: var(--ink-2); }
 
@@ -441,9 +447,9 @@ textarea { resize: none; }
   </section>
   <!-- Cô dâu chú rể bước lại gần nhau và cúi chào -->
   <section class="scene" id="scene">
-    <p class="kicker">Lời chào</p>
-    <h2 class="display">Hân hạnh <em>đón bạn</em></h2>
-    <p class="note">Cảm ơn bạn đã đồng hành cùng chúng mình suốt chặng đường qua. Thật mong được gặp bạn trong ngày vui sắp tới.</p>
+    <p class="kicker">Lời nhắn nhỏ</p>
+    <h2 class="display">Đến chung vui <em>nhé!</em></h2>
+    <p class="note">Ngày vui của chúng mình sẽ trọn vẹn hơn rất nhiều khi có bạn ở đó. Nhớ đến sớm, ăn thật no và cười thật nhiều cùng chúng mình nhé!</p>
     <div class="stage" id="stage" aria-hidden="true">
       <svg class="arch" viewBox="0 0 300 320">
         <path d="M40 318 L40 150 Q40 22 150 22 Q260 22 260 150 L260 318" />
@@ -527,6 +533,7 @@ textarea { resize: none; }
   <section class="quote">
     <span class="hair" data-a="draw"></span>
     <p data-f="quote" data-a="fade" data-d="1"></p>
+    <p class="by" data-f="quoteBy" data-a="fade" data-d="2"></p>
   </section>
 
   <!-- Cô dâu chú rể -->
@@ -617,6 +624,7 @@ textarea { resize: none; }
     <div class="reel" id="reel" data-a="fade" tabindex="0" aria-label="Album ảnh, lướt ngang"></div>
     <div class="reel-nav"><button id="rPrev" aria-label="Ảnh trước">‹</button><span id="rCount"></span><button id="rNext" aria-label="Ảnh sau">›</button></div>
     <p class="note" data-f="albumNote" data-a="fade"></p>
+    <p class="by" data-f="albumNoteBy" data-a="fade"></p>
   </section>
 
   <!-- RSVP -->
@@ -721,7 +729,7 @@ textarea { resize: none; }
   var KINDS = ['full', 'side', 'round', 'frame'];
   $('#chapters').innerHTML = W.story.map(function (c, i) {
     var k = KINDS[i % KINDS.length], src = esc(W.photos.story[i] || ''), txt =
-      '<div class="txt" data-a="rise" data-d="1"><p class="when">' + esc(c.when) + '</p><h3>' + esc(c.title) + '</h3><p class="t">' + esc(c.text) + '</p></div>';
+      '<div class="txt" data-a="rise" data-d="1"><p class="when">' + esc(c.when) + '</p><h3>' + esc(c.title) + '</h3><p class="t">' + esc(c.text) + '</p>' + (c.by ? '<p class="by">' + esc(c.by) + '</p>' : '') + '</div>';
     if (k === 'full') return '<article class="ch full"><img loading="lazy" src="' + src + '" alt="" data-a="zoom">' + txt + '</article>';
     if (k === 'side') return '<article class="ch side"><span class="vert" data-a="fade">' + esc(c.title) + '</span>' + txt + '<figure data-a="wipe-x"><img loading="lazy" src="' + src + '" alt=""></figure></article>';
     if (k === 'round') return '<article class="ch round"><div class="ring"><figure data-a="iris"><img loading="lazy" src="' + src + '" alt=""></figure></div>' + txt + '</article>';
