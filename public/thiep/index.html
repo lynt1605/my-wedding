@@ -20,10 +20,10 @@
    Tên này hiện ở màn mở thiệp, thiệp mời và mọi chỗ thiệp nhắc tới khách. Không có tên thì thiệp dùng "bạn".
    ============================================================ */
 window.WEDDING = {
-  groom: 'Nhân',
-  bride: 'Ly',
-  groomFull: 'Phan Nhân',   /* thêm tên đệm nếu có */
-  brideFull: 'Nguyễn Ly',
+  groom: 'Nhân Phan',
+  bride: 'Ly Nguyễn',
+  groomFull: 'Nhân Phan',
+  brideFull: 'Ly Nguyễn',
   groomParents: { father: '[Ông ...]', mother: '[Bà ...]', address: '[Địa chỉ nhà trai]' },
   brideParents: { father: '[Ông ...]', mother: '[Bà ...]', address: '[Địa chỉ nhà gái]' },
   /* Ngày giờ tiệc chính, dùng cho đếm ngược và hiển thị. Đây là ngày mẫu. */
@@ -407,7 +407,7 @@ textarea { resize: none; }
 /* Cánh hoa rơi */
 .petals { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
 .petals.local { position: absolute; z-index: 2; }
-.petal { position: absolute; top: -20px; width: 12px; height: 16px; border-radius: 80% 0 80% 0; opacity: .9; }
+.petal { position: absolute; top: -20px; width: 14px; height: 13px; opacity: .9; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5S1 14.6 1 7.2C1 3.7 3.7 1 7 1c2.1 0 3.9 1.1 5 2.8C13.1 2.1 14.9 1 17 1c3.3 0 6 2.7 6 6.2 0 7.4-11 14.3-11 14.3z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5S1 14.6 1 7.2C1 3.7 3.7 1 7 1c2.1 0 3.9 1.1 5 2.8C13.1 2.1 14.9 1 17 1c3.3 0 6 2.7 6 6.2 0 7.4-11 14.3-11 14.3z'/%3E%3C/svg%3E") center / contain no-repeat; }
 
 @media (prefers-reduced-motion: reduce) {
   [data-a] { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important; }
@@ -860,7 +860,7 @@ textarea { resize: none; }
   }
 
   // Cánh hoa rơi
-  var PETAL = ['var(--gold)', 'var(--champagne)', '#C97F86', 'var(--leaf)', '#FFF3EC'];
+  var PETAL = ['var(--gold)', 'var(--champagne)', '#C97F86', '#B5525C', '#F3D1CF'];
   function petals(host, n, local) {
     if (reduce) return;
     var box = document.createElement('div'); box.className = 'petals' + (local ? ' local' : '');
@@ -871,9 +871,9 @@ textarea { resize: none; }
       var s = .6 + Math.random() * .8;
       p.style.left = (Math.random() * 100) + '%';
       p.style.background = PETAL[i % PETAL.length];
-      p.style.width = 12 * s + 'px'; p.style.height = 16 * s + 'px';
+      p.style.width = 14 * s + 'px'; p.style.height = 13 * s + 'px';
       box.appendChild(p);
-      var dx = (Math.random() - .5) * 160, r = (Math.random() - .5) * 720, d = 3200 + Math.random() * 2600;
+      var dx = (Math.random() - .5) * 160, r = (Math.random() - .5) * 120, d = 3200 + Math.random() * 2600;
       p.animate([
         { transform: 'translate(0,0) rotate(0deg)', opacity: 0 },
         { opacity: .95, offset: .1 },
