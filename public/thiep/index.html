@@ -346,11 +346,69 @@ textarea { resize: none; }
 .toast { position: fixed; left: 50%; bottom: 28px; z-index: 70; transform: translate(-50%, 20px); opacity: 0; padding: 10px 18px; background: var(--ink); color: var(--ivory); font-size: 13px; transition: all .3s; pointer-events: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* Cảnh cô dâu chú rể bước lại gần nhau rồi cúi chào */
+.scene { padding: 84px 20px 72px; background: linear-gradient(to bottom, var(--ivory), var(--paper)); overflow: hidden; }
+.scene .note { margin: 14px auto 0; max-width: 330px; font: italic 400 17px/1.6 var(--serif); color: var(--ink-2); }
+.stage { position: relative; width: min(380px, 100%); height: 330px; margin: 26px auto 0; }
+.stage .arch { position: absolute; left: 50%; top: 0; width: 300px; height: 320px; transform: translateX(-50%); overflow: visible; }
+.stage .arch path { fill: none; stroke: var(--gold); stroke-width: 1; stroke-dasharray: 900; stroke-dashoffset: 900; }
+.stage .arch .fl { opacity: 0; transform: scale(.3); transform-box: fill-box; transform-origin: center; }
+.stage .floor { position: absolute; left: 6%; right: 6%; bottom: 22px; height: 1px; background: linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent); }
+.fig { position: absolute; bottom: 14px; width: 112px; height: 248px; overflow: visible; }
+.fig.g { left: calc(50% - 110px); transform: translateX(-190%); }
+.fig.b { left: calc(50% - 2px); transform: translateX(190%); }
+.fig .up, .fig .head, .fig .leg, .fig .arm, .fig .skirt { transform-box: view-box; }
+.fig .leg.l { transform-origin: 52px 152px; } .fig .leg.r { transform-origin: 68px 152px; }
+.fig.g .up { transform-origin: 60px 156px; } .fig.b .up { transform-origin: 60px 114px; }
+.fig .head { transform-origin: 60px 54px; }
+.fig .skirt { transform-origin: 60px 112px; }
+.stage .heart { position: absolute; left: 50%; bottom: 150px; width: 22px; height: 22px; margin-left: -11px; opacity: 0; color: var(--gold); }
+.scene .sig { margin: 8px 0 0; font: 400 34px/1.2 var(--script); color: var(--forest); opacity: 0; transform: translateY(12px); }
+.scene .replay { margin-top: 18px; padding: 10px 22px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 400 10.5px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; cursor: pointer; opacity: 0; transition: opacity .6s, color .3s, border-color .3s; }
+.scene .replay:hover, .scene .replay:focus-visible { color: var(--forest); border-color: var(--forest); }
+.stage.play .arch path { animation: drawArch 2.2s ease forwards; }
+.stage.play .arch .fl { animation: pop .6s var(--ease) forwards; animation-delay: calc(1.4s + var(--i) * .12s); }
+.stage.play .fig.g { animation: walkInG 2.8s cubic-bezier(.3,.1,.3,1) .5s forwards; }
+.stage.play .fig.b { animation: walkInB 2.8s cubic-bezier(.3,.1,.3,1) .5s forwards; }
+.stage.play .fig .leg.l { animation: stepL .7s ease-in-out .5s 4; }
+.stage.play .fig .leg.r { animation: stepR .7s ease-in-out .5s 4; }
+.stage.play .fig.g .up { animation: bob .35s ease-in-out .5s 8, bowG 2.2s ease-in-out 3.9s forwards; }
+.stage.play .fig.b .up { animation: bob .35s ease-in-out .5s 8, bowB 2.2s ease-in-out 4.05s forwards; }
+.stage.play .fig.b .skirt { animation: sway .7s ease-in-out .5s 4; }
+.stage.play .fig.g .head { animation: lookG 1s ease-in-out 2.8s, nod 2.2s ease-in-out 3.9s forwards; }
+.stage.play .fig.b .head { animation: lookB 1s ease-in-out 2.8s, nod 2.2s ease-in-out 4.05s forwards; }
+.stage.play .fig.g .arm.in { animation: reachG .9s ease 3.0s forwards; }
+.stage.play .fig.b .arm.in { animation: reachB .9s ease 3.0s forwards; }
+.stage.play .heart { animation: heart 1.6s ease 3.2s forwards; }
+.scene.done .sig { opacity: 1; transform: none; transition: opacity 1.2s ease, transform 1.2s var(--ease); }
+.scene.done .replay { opacity: 1; }
+@keyframes drawArch { to { stroke-dashoffset: 0; } }
+@keyframes pop { to { opacity: 1; transform: scale(1); } }
+@keyframes walkInG { from { transform: translateX(-190%); } to { transform: translateX(0); } }
+@keyframes walkInB { from { transform: translateX(190%); } to { transform: translateX(0); } }
+@keyframes stepL { 25% { transform: rotate(9deg); } 75% { transform: rotate(-9deg); } }
+@keyframes stepR { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+@keyframes bob { 50% { transform: translateY(-3px); } }
+@keyframes sway { 25% { transform: skewX(2.5deg); } 75% { transform: skewX(-2.5deg); } }
+@keyframes bowG { 0%, 100% { transform: none; } 30%, 70% { transform: translateY(6px) scaleY(.94); } }
+@keyframes bowB { 0%, 100% { transform: none; } 30%, 70% { transform: translateY(5px) scaleY(.95); } }
+@keyframes nod { 0%, 100% { transform: none; } 30%, 70% { transform: translateY(10px) scaleY(.84); } }
+@keyframes lookG { 0%, 100% { transform: none; } 40%, 80% { transform: rotate(9deg); } }
+@keyframes lookB { 0%, 100% { transform: none; } 40%, 80% { transform: rotate(-9deg); } }
+@keyframes reachG { to { transform: rotate(-24deg); } }
+@keyframes reachB { to { transform: rotate(30deg); } }
+@keyframes heart { 0% { opacity: 0; transform: translateY(10px) scale(.4); } 30% { opacity: 1; transform: translateY(-6px) scale(1.1); } 100% { opacity: 0; transform: translateY(-60px) scale(.9); } }
+/* Cánh hoa rơi */
+.petals { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.petals.local { position: absolute; z-index: 2; }
+.petal { position: absolute; top: -20px; width: 12px; height: 16px; border-radius: 80% 0 80% 0; opacity: .9; }
+
 @media (prefers-reduced-motion: reduce) {
   [data-a] { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important; }
   .hero img, .hero-text > * { transform: none !important; opacity: 1 !important; transition: none !important; }
   .foil, .scroll-cue, .music::after, .music .bars rect { animation: none !important; }
   .cover, .cover-bg, .cover-card { transition-duration: .01s !important; transition-delay: 0s !important; }
+  .fig.g, .fig.b { transform: none !important; } .stage .arch path { stroke-dashoffset: 0 !important; } .stage .arch .fl { opacity: 1 !important; transform: none !important; }
 }
 </style>
 </head>
@@ -379,6 +437,85 @@ textarea { resize: none; }
     </div>
     <span class="scroll-cue" aria-hidden="true"></span>
   </section>
+  <!-- Cô dâu chú rể bước lại gần nhau và cúi chào -->
+  <section class="scene" id="scene">
+    <p class="kicker">Trân trọng kính mời</p>
+    <h2 class="display">Chào đón <em>bạn</em></h2>
+    <p class="note">Mỗi lời chúc của bạn đều là một phần trong câu chuyện của chúng mình. Hẹn gặp bạn trong ngày vui nhé!</p>
+    <div class="stage" id="stage" aria-hidden="true">
+      <svg class="arch" viewBox="0 0 300 320">
+        <path d="M40 318 L40 150 Q40 22 150 22 Q260 22 260 150 L260 318" />
+        <path d="M52 318 L52 152 Q52 36 150 36 Q248 36 248 152 L248 318" style="stroke-width:.6;opacity:.6" />
+        <g class="fls"></g>
+      </svg>
+      <span class="floor"></span>
+      <!-- Chú rể -->
+      <svg class="fig g" viewBox="0 0 120 260">
+        <ellipse cx="60" cy="250" rx="30" ry="4" fill="rgba(31,38,23,.12)" />
+        <g class="leg l"><path d="M47 150 L58 150 L57 242 L47 242 Z" fill="#20231C"/><ellipse cx="51" cy="244" rx="8" ry="3.4" fill="#111"/></g>
+        <g class="leg r"><path d="M62 150 L73 150 L73 242 L63 242 Z" fill="#20231C"/><ellipse cx="69" cy="244" rx="8" ry="3.4" fill="#111"/></g>
+        <g class="up">
+          <g class="arm out"><path d="M35 72 Q26 108 29 146 L37 146 Q37 112 44 82 Z" fill="#262A22"/><circle cx="33" cy="150" r="4.6" fill="#EBC6AE"/></g>
+          <path d="M36 68 Q60 58 84 68 L89 158 L31 158 Z" fill="#2A2E25"/>
+          <path d="M50 64 L60 102 L70 64 Z" fill="#FFFDF8"/>
+          <path d="M58.2 70 L61.8 70 L63.6 96 L60 102 L56.4 96 Z" fill="#7A2E3A"/>
+          <path d="M50 64 L58 104 L46 90 Z M70 64 L62 104 L74 90 Z" fill="#1E211B"/>
+          <circle cx="75" cy="84" r="3" fill="#A0525A"/><circle cx="72.5" cy="86" r="1.8" fill="#C97F86"/>
+          <path d="M60 104 L60 156" stroke="#1E211B" stroke-width=".6"/>
+          <g class="arm in" style="transform-origin:80px 74px"><path d="M85 72 Q94 108 91 146 L83 146 Q83 112 76 82 Z" fill="#262A22"/><circle cx="87" cy="150" r="4.6" fill="#EBC6AE"/></g>
+          <g class="head">
+            <rect x="55" y="48" width="10" height="14" fill="#E6BEA4"/>
+            <circle cx="45.6" cy="38" r="3.4" fill="#EBC6AE"/><circle cx="74.4" cy="38" r="3.4" fill="#EBC6AE"/>
+            <ellipse cx="60" cy="36" rx="14" ry="16.5" fill="#F0D0BA"/>
+            <path d="M45 34 Q43 13 60 13 Q78 13 75.5 34 Q73 22 62 21 Q53 21 48 26 Q46 29 45 34 Z" fill="#1A1A18"/>
+            <rect x="48.5" y="33" width="9.5" height="7" rx="2.2" fill="none" stroke="#1A1A18" stroke-width="1.2"/>
+            <rect x="62" y="33" width="9.5" height="7" rx="2.2" fill="none" stroke="#1A1A18" stroke-width="1.2"/>
+            <path d="M58 36 L62 36" stroke="#1A1A18" stroke-width="1"/>
+            <path d="M51 37 Q53.2 38.6 55.4 37 M64.6 37 Q66.8 38.6 69 37" fill="none" stroke="#3A2A22" stroke-width=".9" stroke-linecap="round"/>
+            <path d="M55.5 45 Q60 48.5 64.5 45" fill="none" stroke="#9C5A4E" stroke-width="1.1" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+      <!-- Cô dâu -->
+      <svg class="fig b" viewBox="0 0 120 260">
+        <ellipse cx="60" cy="250" rx="46" ry="5" fill="rgba(31,38,23,.10)" />
+        <g class="skirt">
+          <path d="M41 110 Q26 170 8 244 Q60 256 112 244 Q94 170 79 110 Z" fill="#FBF6EA" stroke="#E7DCC6" stroke-width=".8"/>
+          <path d="M52 116 Q44 180 34 246 M68 116 Q76 180 86 246 M60 118 L60 250" fill="none" stroke="#EADFCB" stroke-width=".9"/>
+          <path d="M20 214 Q40 206 58 218 Q78 206 100 214" fill="none" stroke="#EADFCB" stroke-width=".9"/>
+        </g>
+        <g class="up">
+          <path d="M60 16 Q30 60 14 196 Q34 182 60 186 Q86 182 106 196 Q90 60 60 16 Z" fill="#FFFFFF" opacity=".55"/>
+          <path d="M42 76 Q42 62 50 58 L70 58 Q78 62 78 76 Z" fill="#F0D0BA"/>
+          <path d="M43 74 Q60 80 77 74 L80 112 L40 112 Z" fill="#FFFDF6" stroke="#E7DCC6" stroke-width=".8"/>
+          <path d="M45 88 Q60 93 75 88 M44 100 Q60 105 76 100" fill="none" stroke="#EADFCB" stroke-width=".8"/>
+          <g class="arm in" style="transform-origin:45px 64px"><path d="M45 64 Q36 90 52 106" fill="none" stroke="#EDCBB4" stroke-width="7" stroke-linecap="round"/></g>
+          <g class="arm out"><path d="M75 64 Q84 90 68 106" fill="none" stroke="#EDCBB4" stroke-width="7" stroke-linecap="round"/></g>
+          <g class="bq">
+            <path d="M58 112 L56 132 M62 112 L64 130" stroke="#5E7A35" stroke-width="1.6"/>
+            <path d="M48 104 Q50 96 56 100 Z M72 104 Q70 96 64 100 Z" fill="#6E8C34"/>
+            <circle cx="55" cy="106" r="5.4" fill="#7A2E3A"/><circle cx="65" cy="106" r="5" fill="#A0525A"/>
+            <circle cx="60" cy="101" r="5.2" fill="#8E3B48"/><circle cx="60" cy="110" r="4.4" fill="#C97F86"/>
+            <circle cx="51" cy="111" r="3" fill="#E2BDB4"/><circle cx="69" cy="111" r="3" fill="#E2BDB4"/>
+          </g>
+          <g class="head">
+            <rect x="55.5" y="48" width="9" height="12" fill="#EBC6AE"/>
+            <circle cx="60" cy="15" r="7.5" fill="#1F1A17"/>
+            <ellipse cx="60" cy="37" rx="13" ry="15.5" fill="#F3D6C2"/>
+            <path d="M46.5 38 Q44 18 60 18 Q76 18 73.5 38 Q72 26 64 24 Q56 26 50 29 Q47 32 46.5 38 Z" fill="#1F1A17"/>
+            <circle cx="52.5" cy="43" r="2.6" fill="#E59A9A" opacity=".35"/><circle cx="67.5" cy="43" r="2.6" fill="#E59A9A" opacity=".35"/>
+            <path d="M51.5 38 Q53.6 39.6 55.7 38 M64.3 38 Q66.4 39.6 68.5 38" fill="none" stroke="#3A2A22" stroke-width=".9" stroke-linecap="round"/>
+            <path d="M56.5 45.5 Q60 48 63.5 45.5" fill="none" stroke="#B5525C" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="53" cy="13" r="2.2" fill="#C97F86"/><circle cx="50.6" cy="15.6" r="1.5" fill="#E2BDB4"/>
+          </g>
+        </g>
+      </svg>
+      <svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 4.3 2.4.7-1.2 2.1-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>
+    </div>
+    <p class="sig"><span data-f="groom"></span> &amp; <span data-f="bride"></span></p>
+    <button class="replay" id="replay">Xem lại</button>
+  </section>
+
 
   <!-- Lời dẫn -->
   <section class="quote">
@@ -698,6 +835,7 @@ textarea { resize: none; }
   });
   function openCard() {
     playMusic();
+    setTimeout(function () { petals(document.body, 42); }, reduce ? 0 : 500);
     $('#cover').classList.add('open');
     setTimeout(function () { document.body.classList.remove('locked'); $('#hero').classList.add('in'); }, reduce ? 0 : 450);
   }
@@ -706,6 +844,59 @@ textarea { resize: none; }
     $('#cover').style.display = 'none'; document.body.classList.remove('locked'); $('#hero').classList.add('in');
     if (W.music || W.musicEmbed) mbtn.classList.add('show');
   }
+
+  // Cánh hoa rơi
+  var PETAL = ['var(--gold)', 'var(--champagne)', '#C97F86', 'var(--leaf)', '#FFF3EC'];
+  function petals(host, n, local) {
+    if (reduce) return;
+    var box = document.createElement('div'); box.className = 'petals' + (local ? ' local' : '');
+    host.appendChild(box);
+    var w = box.clientWidth || innerWidth, h = box.clientHeight || innerHeight;
+    for (var i = 0; i < n; i++) {
+      var p = document.createElement('span'); p.className = 'petal';
+      var s = .6 + Math.random() * .8;
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.background = PETAL[i % PETAL.length];
+      p.style.width = 12 * s + 'px'; p.style.height = 16 * s + 'px';
+      box.appendChild(p);
+      var dx = (Math.random() - .5) * 160, r = (Math.random() - .5) * 720, d = 3200 + Math.random() * 2600;
+      p.animate([
+        { transform: 'translate(0,0) rotate(0deg)', opacity: 0 },
+        { opacity: .95, offset: .1 },
+        { transform: 'translate(' + dx / 2 + 'px,' + h * .5 + 'px) rotate(' + r / 2 + 'deg)', offset: .5 },
+        { transform: 'translate(' + dx + 'px,' + (h + 40) + 'px) rotate(' + r + 'deg)', opacity: .7 }
+      ], { duration: d, delay: Math.random() * 1400, easing: 'cubic-bezier(.3,.2,.6,1)', fill: 'both' });
+    }
+    setTimeout(function () { box.remove(); }, 6500);
+  }
+
+  // Cảnh bước lại gần và cúi chào
+  (function () {
+    var scene = $('#scene'), stage = $('#stage');
+    if (!scene) return;
+    var fl = stage.querySelector('.fls'), pts = [[40,150],[46,96],[66,58],[100,32],[150,22],[200,32],[234,58],[254,96],[260,150],[40,230],[260,230]];
+    fl.innerHTML = pts.map(function (p, i) {
+      var c = ['#A0525A', '#C97F86', '#E2BDB4'][i % 3];
+      return '<g class="fl" style="--i:' + i + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="' + c + '"/>' +
+        '<circle cx="' + (p[0] + 6) + '" cy="' + (p[1] + 3) + '" r="3" fill="#E2BDB4"/>' +
+        '<path d="M' + (p[0] - 3) + ' ' + (p[1] + 4) + ' q-7 2 -9 -4 q6 -3 9 4z" fill="#6E8C34"/></g>';
+    }).join('');
+    var timer;
+    function play() {
+      clearTimeout(timer);
+      scene.classList.remove('done'); stage.classList.remove('play');
+      void stage.offsetWidth;
+      if (reduce) { scene.classList.add('done'); return; }
+      stage.classList.add('play');
+      timer = setTimeout(function () { petals(scene, 36, true); scene.classList.add('done'); }, 5900);
+    }
+    if (reduce) { scene.classList.add('done'); }
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && !document.body.classList.contains('locked')) { play(); seen.disconnect(); } });
+    }, { threshold: .45 });
+    seen.observe(stage);
+    $('#replay').addEventListener('click', play);
+  })();
 
   // Hiện dần khi cuộn
   // Phần tử bị cắt (clip-path) thì trình duyệt coi như không hiện, nên theo dõi khung cha của nó.
