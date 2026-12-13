@@ -28,7 +28,7 @@ window.WEDDING = {
   /* Ngày giờ tiệc chính, dùng cho đếm ngược và hiển thị. Đây là ngày mẫu. */
   date: '2027-01-16T11:00:00+07:00',
   lunar: '[Tức ngày ... tháng ... năm ... âm lịch]',
-  quote: 'Hai con đường nhỏ gặp nhau giữa một cánh đồng xanh, từ đó chỉ còn một lối đi chung.',
+  quote: 'Hai lối đi nhỏ gặp nhau giữa cánh đồng xanh, và từ đó chỉ còn một con đường chung.',
   events: [
     { name: 'Lễ Vu Quy', time: '2027-01-16T08:00:00+07:00', place: 'Tư gia nhà gái', address: '[Địa chỉ nhà gái]', map: '' },
     { name: 'Lễ Thành Hôn', time: '2027-01-16T09:30:00+07:00', place: 'Tư gia nhà trai', address: '[Địa chỉ nhà trai]', map: '' },
@@ -47,21 +47,21 @@ window.WEDDING = {
     footer: 'anh-mau/wide.jpg',
   },
   /* Lời giới thiệu ngắn dưới ảnh cô dâu, chú rể (nội dung mẫu) */
-  groomIntro: 'Hiền, ít nói, cười rất tươi khi nhìn thấy cô ấy.',
-  brideIntro: 'Hay cười, thích mưa, thích những điều nhỏ bé.',
+  groomIntro: 'Trầm tính, ít nói, nhưng luôn cười thật tươi mỗi khi ở cạnh cô ấy.',
+  brideIntro: 'Hay cười, mê những ngày mưa và trân trọng từng điều nhỏ bé.',
   /* Chuyện tình: nội dung mẫu, hai bạn sửa theo câu chuyện của mình */
   story: [
-    { when: '[Năm ...]', title: 'Lần đầu gặp', text: 'Chúng mình gặp nhau vào một ngày rất bình thường. Không ai nghĩ một câu chào hôm ấy lại mở ra cả một hành trình dài đến thế.' },
-    { when: '[Năm ...]', title: 'Những ngày mưa', text: 'Có những buổi hẹn trời đổ mưa, chỉ cần một chiếc ô nhỏ và một người bên cạnh là đủ. Chúng mình học cách cùng nhau đi qua cả nắng lẫn mưa.' },
-    { when: '[Năm ...]', title: 'Lời cầu hôn', text: 'Anh hỏi, em gật đầu. Một câu trả lời thật ngắn, nhưng là lời hứa cho cả quãng đời phía trước.' },
-    { when: '[Năm ...]', title: 'Về chung một nhà', text: 'Và giờ đây, chúng mình muốn mời bạn, người đã ở bên chúng mình trên chặng đường ấy, đến chứng kiến ngày vui nhất.' },
+    { when: '[Năm ...]', title: 'Lần đầu gặp', text: 'Chúng mình gặp nhau vào một ngày bình thường như bao ngày khác. Chẳng ai ngờ một lời chào hôm ấy lại mở ra cả một hành trình dài đến thế.' },
+    { when: '[Năm ...]', title: 'Những ngày mưa', text: 'Có những buổi hẹn trời đổ mưa, chỉ cần chung một chiếc ô là thấy đủ ấm. Từ đó, chúng mình học cách cùng nhau đi qua cả nắng lẫn mưa.' },
+    { when: '[Năm ...]', title: 'Lời cầu hôn', text: 'Anh ngỏ lời, em gật đầu. Một câu trả lời thật ngắn, nhưng là lời hứa cho cả quãng đời phía trước.' },
+    { when: '[Năm ...]', title: 'Về chung một nhà', text: 'Giờ đây, chúng mình muốn mời bạn, người đã đồng hành cùng chúng mình trên chặng đường ấy, đến chung vui trong ngày trọng đại nhất.' },
   ],
   /* Lời hứa (vow): nội dung mẫu */
   vows: {
-    groom: 'Anh hứa sẽ là bờ vai cho em mỗi khi mệt mỏi, là người cầm ô cho em trong những ngày mưa, và là người nắm tay em đi hết những năm tháng còn lại.',
-    bride: 'Em hứa sẽ luôn lắng nghe, luôn tin anh, cùng anh vun đắp một mái nhà ấm áp, nơi ngày nào cũng có tiếng cười.',
+    groom: 'Anh hứa sẽ là bờ vai để em tựa mỗi khi mệt mỏi, là người che ô cho em những ngày mưa, và nắm tay em đi hết những năm tháng về sau.',
+    bride: 'Em hứa sẽ luôn lắng nghe và tin tưởng anh, cùng anh vun đắp một mái nhà ấm áp, nơi ngày nào cũng rộn tiếng cười.',
   },
-  albumNote: 'Yêu là cùng nhìn về một hướng, dù trời nắng hay mưa.',
+  albumNote: 'Yêu là cùng nhau nhìn về một hướng, dù trời nắng hay mưa.',
   gifts: [
     { who: 'Chú rể', bank: '[Ngân hàng]', number: '[Số tài khoản]', owner: '[Chủ tài khoản]', qr: '' },
     { who: 'Cô dâu', bank: '[Ngân hàng]', number: '[Số tài khoản]', owner: '[Chủ tài khoản]', qr: '' },
@@ -420,8 +420,8 @@ textarea { resize: none; }
 <div class="cover" id="cover">
   <div class="cover-bg" id="coverBg"></div>
   <div class="cover-card">
-    <p class="kicker">Trân trọng kính gửi</p>
-    <p class="cover-guest" id="coverGuest">Bạn và người thương</p>
+    <p class="kicker">Thân gửi</p>
+    <p class="cover-guest" id="coverGuest">Bạn thân mến</p>
     <p class="cover-names foil"><span data-f="groom"></span><span class="amp">và</span><span data-f="bride"></span></p>
     <p class="cover-date" id="coverDate"></p>
     <button class="open-btn" id="open">Mở thiệp</button>
@@ -433,7 +433,7 @@ textarea { resize: none; }
   <section class="hero" id="hero">
     <img data-src="hero" alt="Ảnh cưới của cô dâu chú rể" />
     <div class="hero-text">
-      <p class="kicker">Save the date</p>
+      <p class="kicker">Hãy lưu lại ngày vui</p>
       <h1 class="hero-names"><span data-f="groom"></span><span class="amp">và</span><span data-f="bride"></span></h1>
       <p class="hero-date" id="heroDate"></p>
     </div>
@@ -441,9 +441,9 @@ textarea { resize: none; }
   </section>
   <!-- Cô dâu chú rể bước lại gần nhau và cúi chào -->
   <section class="scene" id="scene">
-    <p class="kicker">Trân trọng kính mời</p>
-    <h2 class="display">Chào đón <em>bạn</em></h2>
-    <p class="note">Mỗi lời chúc của bạn đều là một phần trong câu chuyện của chúng mình. Hẹn gặp bạn trong ngày vui nhé!</p>
+    <p class="kicker">Lời chào</p>
+    <h2 class="display">Hân hạnh <em>đón bạn</em></h2>
+    <p class="note">Cảm ơn bạn đã đồng hành cùng chúng mình suốt chặng đường qua. Thật mong được gặp bạn trong ngày vui sắp tới.</p>
     <div class="stage" id="stage" aria-hidden="true">
       <svg class="arch" viewBox="0 0 300 320">
         <path d="M40 318 L40 150 Q40 22 150 22 Q260 22 260 150 L260 318" />
@@ -577,7 +577,7 @@ textarea { resize: none; }
     <div class="card" data-a="iris">
       <p class="kicker">Trân trọng kính mời</p>
       <p class="guest" id="guest">Quý khách</p>
-      <p class="line">tới dự bữa tiệc chung vui cùng gia đình chúng tôi, nhân ngày thành hôn của</p>
+      <p class="line">đến dự tiệc chung vui cùng gia đình chúng tôi trong ngày thành hôn của</p>
       <p class="names foil"><span data-f="groom"></span><span class="amp">và</span><span data-f="bride"></span></p>
       <div class="dateline">
         <div class="side" id="dWeekday"></div>
@@ -592,7 +592,7 @@ textarea { resize: none; }
 
   <!-- Đếm ngược -->
   <section class="countdown">
-    <p class="kicker">Đếm ngược tới ngày vui</p>
+    <p class="kicker">Đếm ngược đến ngày vui</p>
     <div class="cd" data-a="fade">
       <div><b id="cdD">0</b><small>Ngày</small></div>
       <div><b id="cdH">0</b><small>Giờ</small></div>
@@ -627,15 +627,15 @@ textarea { resize: none; }
       <label class="f">Tên của bạn<input name="name" id="rsvpName" required maxlength="60" autocomplete="name" /></label>
       <div class="seg" role="radiogroup" aria-label="Bạn có tham dự không?">
         <input type="radio" name="going" id="g1" value="yes" checked><label for="g1">Có, mình sẽ đến</label>
-        <input type="radio" name="going" id="g2" value="no"><label for="g2">Rất tiếc, mình bận</label>
+        <input type="radio" name="going" id="g2" value="no"><label for="g2">Tiếc quá, mình không đến được</label>
       </div>
       <label class="f">Bạn là khách của
         <select name="side"><option>Nhà trai</option><option>Nhà gái</option><option>Cả hai</option></select>
       </label>
-      <label class="f">Số người đi cùng (kể cả bạn)
+      <label class="f">Số người tham dự (tính cả bạn)
         <select name="count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
       </label>
-      <label class="f">Lời chúc<textarea name="wish" rows="2" maxlength="200" placeholder="Gửi đôi lời tới cô dâu chú rể"></textarea></label>
+      <label class="f">Lời chúc<textarea name="wish" rows="2" maxlength="200" placeholder="Gửi đôi lời chúc đến cô dâu chú rể"></textarea></label>
       <button class="btn" type="submit">Gửi xác nhận</button>
     </form>
     <div class="thanks" id="thanks"><h3>Cảm ơn bạn</h3><p id="thanksText"></p></div>
@@ -645,7 +645,7 @@ textarea { resize: none; }
   <section>
     <p class="kicker" data-a="rise">Hộp mừng cưới</p>
     <h2 class="display" data-a="rise" data-d="1">Gửi <em>yêu thương</em></h2>
-    <p style="margin:18px auto 0;max-width:340px;font:italic 400 17px/1.6 var(--serif);color:var(--ink-2)">Sự hiện diện của bạn là món quà lớn nhất. Nếu không thể đến chung vui, bạn có thể gửi quà qua tài khoản dưới đây.</p>
+    <p style="margin:18px auto 0;max-width:340px;font:italic 400 17px/1.6 var(--serif);color:var(--ink-2)">Sự hiện diện của bạn đã là món quà quý nhất với chúng mình. Nếu không thể đến chung vui, bạn có thể gửi lời chúc phúc qua tài khoản dưới đây.</p>
     <div class="gifts" id="gifts"></div>
   </section>
 
@@ -653,7 +653,7 @@ textarea { resize: none; }
   <section class="moments">
     <p class="kicker">Trong ngày cưới</p>
     <h2 class="display">Chia sẻ <em>khoảnh khắc</em></h2>
-    <p>Chụp được tấm ảnh nào đẹp, hãy gửi cho chúng mình. Ảnh của bạn sẽ được trình chiếu ngay trên màn hình lớn tại tiệc cưới.</p>
+    <p>Nếu bạn chụp được khoảnh khắc nào đẹp, hãy gửi cho chúng mình nhé. Ảnh sẽ được trình chiếu ngay trên màn hình lớn tại tiệc cưới.</p>
     <a id="momentsLink" href="#">Gửi ảnh của bạn</a>
   </section>
 
@@ -661,7 +661,7 @@ textarea { resize: none; }
   <section class="footer">
     <img data-src="footer" alt="" data-a="zoom" />
     <div>
-      <p class="ty foil">Thank you</p>
+      <p class="ty foil">Cảm ơn bạn</p>
       <p class="sm"><span data-f="groom"></span> &amp; <span data-f="bride"></span></p>
     </div>
   </section>
@@ -804,8 +804,8 @@ textarea { resize: none; }
     try { var all = JSON.parse(localStorage.getItem('rsvp') || '[]'); all.push(data); localStorage.setItem('rsvp', JSON.stringify(all)); } catch (e) {}
     ev.target.style.display = 'none';
     $('#thanksText').textContent = data.going === 'yes'
-      ? 'Hẹn gặp ' + data.name + ' vào ngày vui của chúng mình nhé.'
-      : 'Cảm ơn ' + data.name + ' đã báo cho chúng mình. Lời chúc của bạn đã được gửi tới cô dâu chú rể.';
+      ? 'Cảm ơn ' + data.name + '! Hẹn gặp bạn trong ngày vui của chúng mình nhé.'
+      : 'Cảm ơn ' + data.name + ' đã báo cho chúng mình. Dù không gặp được, chúng mình vẫn rất trân trọng tình cảm của bạn.';
     $('#thanks').style.display = 'block';
   });
 
